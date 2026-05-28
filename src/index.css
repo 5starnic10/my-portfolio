@@ -84,6 +84,53 @@
     @apply relative z-[1];
   }
 
+  /* Explorer scrollbars (Windows-style thin bars) */
+  .explorer-scroll {
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(91, 61, 122, 0.45) rgba(23, 18, 43, 0.06);
+  }
+
+  .explorer-scroll::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  .explorer-scroll::-webkit-scrollbar-track {
+    background: rgba(23, 18, 43, 0.06);
+    border-radius: 8px;
+  }
+
+  .explorer-scroll::-webkit-scrollbar-thumb {
+    background: rgba(91, 61, 122, 0.4);
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  .explorer-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(91, 61, 122, 0.58);
+    background-clip: padding-box;
+  }
+
+  .explorer-folder-page {
+    @apply w-full min-h-0 box-border;
+  }
+
+  .explorer-folder-page__card {
+    @apply w-full max-w-xl mx-auto overflow-visible;
+    padding: clamp(1rem, 2.5vw, 2.5rem);
+  }
+
+  .explorer-folder-page__card .game-input,
+  .explorer-folder-page__card textarea {
+    @apply w-full max-w-full box-border;
+  }
+
+  .win-explorer__folder-content .page-panel {
+    @apply overflow-visible;
+  }
+
   .game-chip {
     @apply inline-flex items-center gap-2 rounded-full border-2 border-game-ink/15 bg-game-blush/60 px-3 py-1 font-pixel text-[0.55rem] uppercase tracking-[0.12em] text-game-ink;
   }
@@ -294,6 +341,10 @@
     }
   }
 
+  .desktop-shell--immersive .desktop-workspace--home {
+    @apply pb-0;
+  }
+
   .desktop-workspace--home {
     @apply relative z-10 flex-1 min-h-0 w-full pb-14;
   }
@@ -350,7 +401,15 @@
   }
 
   .desktop-window {
-    @apply absolute flex flex-col rounded-xl border-4 border-game-ink/40 bg-game-panel shadow-game overflow-hidden pointer-events-auto touch-none select-none;
+    @apply absolute flex flex-col rounded-xl border-4 border-game-ink/40 bg-game-panel shadow-game overflow-hidden pointer-events-auto;
+  }
+
+  .desktop-window:not(.desktop-window--maximized)::after {
+    content: '';
+    @apply pointer-events-none absolute right-1 bottom-1 z-10 h-3 w-3;
+    background:
+      linear-gradient(135deg, transparent 50%, rgba(23, 18, 43, 0.35) 50%),
+      linear-gradient(135deg, transparent 65%, rgba(23, 18, 43, 0.2) 65%);
   }
 
   .desktop-window--maximized {
@@ -366,39 +425,39 @@
   }
 
   .desktop-window__resize {
-    @apply absolute z-20;
+    @apply absolute z-30 touch-none select-none pointer-events-auto;
   }
 
   .desktop-window__resize--n {
-    @apply left-2 right-2 top-0 h-2 cursor-n-resize;
+    @apply left-0 right-0 top-0 h-3 cursor-n-resize;
   }
 
   .desktop-window__resize--s {
-    @apply left-2 right-2 bottom-0 h-2 cursor-s-resize;
+    @apply left-0 right-0 bottom-0 h-3 cursor-s-resize;
   }
 
   .desktop-window__resize--e {
-    @apply right-0 top-2 bottom-2 w-2 cursor-e-resize;
+    @apply right-0 top-0 bottom-0 w-3 cursor-e-resize;
   }
 
   .desktop-window__resize--w {
-    @apply left-0 top-2 bottom-2 w-2 cursor-w-resize;
+    @apply left-0 top-0 bottom-0 w-3 cursor-w-resize;
   }
 
   .desktop-window__resize--ne {
-    @apply right-0 top-0 h-4 w-4 cursor-ne-resize;
+    @apply right-0 top-0 h-5 w-5 cursor-ne-resize;
   }
 
   .desktop-window__resize--nw {
-    @apply left-0 top-0 h-4 w-4 cursor-nw-resize;
+    @apply left-0 top-0 h-5 w-5 cursor-nw-resize;
   }
 
   .desktop-window__resize--se {
-    @apply right-0 bottom-0 h-4 w-4 cursor-se-resize;
+    @apply right-0 bottom-0 z-40 h-6 w-6 cursor-se-resize;
   }
 
   .desktop-window__resize--sw {
-    @apply left-0 bottom-0 h-4 w-4 cursor-sw-resize;
+    @apply left-0 bottom-0 h-5 w-5 cursor-sw-resize;
   }
 
   .desktop-wallpaper__title {
@@ -474,7 +533,7 @@
   }
 
   .win-explorer__sidebar {
-    @apply hidden md:block w-40 shrink-0 border-r-2 border-game-ink/15 bg-game-lilac/20 p-2 overflow-y-auto;
+    @apply hidden md:block w-44 min-w-[10.5rem] max-w-[13rem] shrink-0 border-r-2 border-game-ink/15 bg-game-lilac/20 p-2 overflow-x-hidden overflow-y-auto explorer-scroll;
   }
 
   .win-explorer__sidebar-label {
@@ -482,7 +541,11 @@
   }
 
   .win-explorer__sidebar-link {
-    @apply flex w-full items-center gap-2 rounded-xl px-2 py-2 text-sm font-medium text-game-ink/80 text-left transition-all hover:bg-game-blush/40 hover:text-game-purple;
+    @apply flex w-full min-w-0 items-start gap-2 rounded-xl px-2 py-2 text-sm font-medium text-game-ink/80 text-left transition-all hover:bg-game-blush/40 hover:text-game-purple;
+  }
+
+  .win-explorer__sidebar-text {
+    @apply min-w-0 flex-1 break-words leading-snug text-left;
   }
 
   .win-explorer__sidebar-link--nested {
@@ -490,7 +553,7 @@
   }
 
   .win-explorer__sidebar-link--active {
-    @apply border-2 border-game-pink/40 bg-game-blush/50 text-game-ink shadow-game-soft;
+    @apply border-transparent bg-game-blush/50 text-game-ink outline outline-2 -outline-offset-2 outline-game-pink/35 shadow-game-soft;
   }
 
   .win-explorer__sidebar-link svg,
@@ -503,7 +566,23 @@
   }
 
   .win-explorer__folder-content {
-    @apply flex flex-1 min-h-0 flex-col p-2 sm:p-3;
+    @apply flex flex-1 min-h-0 flex-col overflow-x-hidden overflow-y-auto explorer-scroll p-2 sm:p-3;
+  }
+
+  .win-explorer__folder-content--fill {
+    @apply min-h-0 flex-1;
+  }
+
+  .win-explorer__folder-content--fill .win-details {
+    @apply h-full min-h-0;
+  }
+
+  .win-details {
+    @apply flex min-h-0 flex-1 flex-col overflow-hidden;
+  }
+
+  .win-details__list {
+    @apply flex-1 overflow-y-auto explorer-scroll list-none m-0 p-0;
   }
 
   .win-details__hint {
@@ -512,10 +591,6 @@
 
   .win-details__header {
     @apply grid grid-cols-[minmax(0,1.5fr)_4rem_10rem_6rem] gap-3 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-game-purple/70 border-b-2 border-game-ink/15 bg-game-lilac/25 sticky top-0;
-  }
-
-  .win-details__list {
-    @apply list-none m-0 p-0;
   }
 
   .win-details__row {
@@ -564,11 +639,11 @@
   }
 
   .file-explorer__body {
-    @apply flex flex-col flex-1 min-h-0 lg:grid lg:grid-cols-[9rem_minmax(0,1fr)_minmax(200px,24%)] lg:grid-rows-1 lg:items-stretch;
+    @apply flex flex-col flex-1 min-h-0 overflow-hidden lg:grid lg:grid-cols-[minmax(9.5rem,13.5rem)_minmax(0,1fr)_minmax(11rem,26%)] lg:grid-rows-1 lg:items-stretch;
   }
 
   .file-explorer__sidebar {
-    @apply border-b-2 lg:border-b-0 lg:border-r-2 border-game-ink/15 p-2 bg-game-blush/20 shrink-0 lg:w-auto lg:min-w-0;
+    @apply min-w-0 max-w-full overflow-x-hidden overflow-y-auto explorer-scroll border-b-2 border-game-ink/15 p-2 bg-game-blush/20 shrink-0 lg:border-b-0 lg:border-r-2;
   }
 
   .file-explorer__sidebar-title {
@@ -576,7 +651,11 @@
   }
 
   .file-explorer__tree-item {
-    @apply flex w-full items-center gap-2 text-sm font-medium px-2 py-1.5 rounded-xl border-2 border-transparent hover:bg-game-lilac/30 text-left text-game-ink/80;
+    @apply flex w-full min-w-0 max-w-full items-start gap-2 text-sm font-medium px-2.5 py-1.5 rounded-xl border-2 border-transparent hover:bg-game-lilac/30 text-left text-game-ink/80;
+  }
+
+  .file-explorer__tree-label {
+    @apply min-w-0 flex-1 break-words leading-snug text-left;
   }
 
   .file-explorer__tree-item svg,
@@ -593,23 +672,46 @@
   }
 
   .file-explorer__tree-item--active {
-    @apply border-game-pink/45 bg-game-lilac/45 text-game-ink;
+    @apply border-transparent bg-game-lilac/45 text-game-ink outline outline-2 -outline-offset-2 outline-game-pink/35;
   }
 
   .file-explorer__main {
-    @apply flex-1 min-w-0 flex flex-col bg-game-cream/25 lg:min-w-0;
+    @apply flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-game-cream/25 lg:min-w-0;
+  }
+
+  .file-explorer__list-header,
+  .file-explorer__row {
+    @apply grid w-full items-center gap-x-4 px-4;
+    grid-template-columns: minmax(0, 1fr) 8.25rem 10.75rem;
   }
 
   .file-explorer__list-header {
-    @apply grid grid-cols-[minmax(0,1.75fr)_6.5rem_7.5rem] gap-3 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-game-purple/70 border-b-2 border-game-ink/15 bg-game-lilac/20;
+    @apply py-2 text-xs font-semibold uppercase tracking-wide text-game-purple/70 border-b-2 border-game-ink/15 bg-game-lilac/20;
   }
 
   .file-explorer__list {
-    @apply flex-1 overflow-y-auto list-none m-0 p-0;
+    @apply min-h-0 flex-1 overflow-y-auto overflow-x-hidden explorer-scroll list-none m-0 p-0;
   }
 
   .file-explorer__row {
-    @apply grid w-full grid-cols-[minmax(0,1.75fr)_6.5rem_7.5rem] gap-3 px-4 py-2 text-sm text-left border-b border-game-ink/10 hover:bg-game-blush/40 items-center transition-colors;
+    @apply py-2 text-sm text-left border-b border-game-ink/10 hover:bg-game-blush/40 transition-colors;
+  }
+
+  .file-explorer__col--type,
+  .file-explorer__col--date {
+    @apply whitespace-nowrap justify-self-start text-left text-game-ink/75;
+  }
+
+  .file-explorer__list-header .file-explorer__col--type,
+  .file-explorer__list-header .file-explorer__col--date {
+    @apply text-game-purple/70;
+  }
+
+  @media (max-width: 639px) {
+    .file-explorer__list-header,
+    .file-explorer__row {
+      grid-template-columns: minmax(0, 1fr) 8.25rem;
+    }
   }
 
   .file-explorer__row--selected {
@@ -634,7 +736,7 @@
   }
 
   .file-explorer__preview-content {
-    @apply flex flex-1 flex-col min-h-0 overflow-y-auto;
+    @apply flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto explorer-scroll;
   }
 
   .file-explorer__preview-empty {
@@ -655,6 +757,22 @@
 
   .explorer-preview-card__text {
     @apply text-sm text-game-ink/75 mb-3;
+  }
+
+  .file-detail-window__body {
+    @apply flex-1 min-h-0 overflow-x-hidden overflow-y-auto explorer-scroll p-4 sm:p-6;
+  }
+
+  .file-detail-window__body .explorer-preview-card {
+    @apply w-full max-w-xl;
+  }
+
+  .file-detail-window__body .explorer-preview-card__image {
+    @apply w-full max-h-48 sm:max-h-56 object-cover;
+  }
+
+  .file-detail-window .desktop-window__body {
+    @apply overflow-hidden;
   }
 
   .os-window {

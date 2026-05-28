@@ -148,6 +148,7 @@ export const useWindowFrame = ({
       if (maximized || minimized || !geometry || e.button !== 0) return;
       if (e.target.closest('button')) return;
       e.preventDefault();
+      e.currentTarget.setPointerCapture?.(e.pointerId);
       interactionRef.current = {
         type: 'move',
         startX: e.clientX,
@@ -163,6 +164,7 @@ export const useWindowFrame = ({
       if (maximized || minimized || !geometry || e.button !== 0) return;
       e.preventDefault();
       e.stopPropagation();
+      e.currentTarget.setPointerCapture?.(e.pointerId);
       interactionRef.current = {
         type: 'resize',
         direction,
@@ -197,6 +199,9 @@ export const useWindowFrame = ({
   return {
     geometry: displayGeometry,
     ready: Boolean(displayGeometry),
+    setGeometry,
+    readBounds,
+    clampGeometry,
     startMove,
     startResize,
     toggleMaximize,

@@ -18,14 +18,17 @@ const Contact = () => {
 
   if (hasQuery && !matchesSearch(query, ...CONTACT_TEXT)) {
     return (
-      <div className="page-panel p-8 md:p-10 max-w-xl mx-auto">
-        <SearchEmpty query={query} label="contact info" />
+      <div className="explorer-folder-page">
+        <div className="page-panel explorer-folder-page__card p-8">
+          <SearchEmpty query={query} label="contact info" />
+        </div>
       </div>
     );
   }
 
   return (
-  <div className="page-panel p-8 md:p-10 max-w-xl mx-auto">
+  <div className="explorer-folder-page">
+    <div className="page-panel explorer-folder-page__card">
     <div className="text-center mb-6">
       <div className="inline-flex rounded-full border-4 border-game-ink bg-gradient-to-r from-game-pink via-game-lilac to-game-blue p-4 mb-3">
         <FaPaperPlane className="text-3xl text-game-ink" />
@@ -59,6 +62,7 @@ const Contact = () => {
         <FaPaperPlane className="mr-2 inline" /> Send Message
       </button>
     </form>
+    </div>
   </div>
   );
 };

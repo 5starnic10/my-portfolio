@@ -4,13 +4,14 @@ import { projectsExplorerTree } from '../../data/projectsData';
 import ProjectFilePreview from '../explorer/ProjectFilePreview';
 
 const Projects = () => {
-  const { goToDesktop } = useDesktop();
+  const { goToDesktop, openFileWindow } = useDesktop();
 
   return (
     <FileExplorer
       rootLabel="Projects"
       tree={projectsExplorerTree}
       onGoToDesktop={goToDesktop}
+      onOpenFile={openFileWindow}
       renderPreview={(p) => <ProjectFilePreview project={p} />}
     />
   );

@@ -98,7 +98,8 @@ const PortfolioExplorer = () => {
                 className={`win-explorer__sidebar-link ${pathname === path || (path === '/' && isDesktop) ? 'win-explorer__sidebar-link--active' : ''}`}
                 onClick={() => openPath(path)}
               >
-                <Icon className="opacity-70" /> {label}
+                <Icon className="shrink-0 opacity-70" />
+                <span className="win-explorer__sidebar-text">{label}</span>
               </button>
             ))}
             <p className="win-explorer__sidebar-label mt-3">Folders</p>
@@ -109,14 +110,17 @@ const PortfolioExplorer = () => {
                 className={`win-explorer__sidebar-link win-explorer__sidebar-link--nested ${pathname === t.path ? 'win-explorer__sidebar-link--active' : ''}`}
                 onClick={() => openPath(t.path)}
               >
-                <FolderIcon className="win-explorer__folder-icon" /> {t.label}
+                <FolderIcon className="win-explorer__folder-icon" />
+                <span className="win-explorer__sidebar-text">{t.label}</span>
               </button>
             ))}
           </aside>
 
           <main className="win-explorer__main">
             {isDesktop ? (
-              <DesktopFolderList />
+              <div className="win-explorer__folder-content win-explorer__folder-content--fill">
+                <DesktopFolderList />
+              </div>
             ) : Content ? (
               <div className="win-explorer__folder-content">
                 <Content />

@@ -25,7 +25,7 @@ const folderAt = (root, pathIds) => {
   return cur;
 };
 
-const FileExplorer = ({ rootLabel, tree, renderPreview, onGoToDesktop }) => {
+const FileExplorer = ({ rootLabel, tree, renderPreview, onGoToDesktop, onOpenFile }) => {
   const { query, hasQuery } = useExplorerSearch();
   const [path, setPath] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
@@ -65,7 +65,7 @@ const FileExplorer = ({ rootLabel, tree, renderPreview, onGoToDesktop }) => {
     return [...parentPath, item.id];
   };
 
-  const openItem = (item, parentPath = path) => {
+  const selectItem = (item, parentPath = path) => {
     if (item.type === 'folder') {
       setPath(folderPathFor(item, parentPath));
       setSelectedId(null);
@@ -75,8 +75,17 @@ const FileExplorer = ({ rootLabel, tree, renderPreview, onGoToDesktop }) => {
     }
   };
 
+  const activateItem = (item, parentPath = path) => {
+    if (item.type === 'folder') {
+      selectItem(item, parentPath);
+      return;
+    }
+    selectItem(item, parentPath);
+    onOpenFile?.(item);
+  };
+
   const openSearchResult = ({ item, pathIds }) => {
-    openItem(item, pathIds);
+    selectItem(item, pathIds);
   };
 
   const visibleSidebarFolders = useMemo(() => {
@@ -151,16 +160,18 @@ const FileExplorer = ({ rootLabel, tree, renderPreview, onGoToDesktop }) => {
         <aside className="file-explorer__sidebar">
           <p className="file-explorer__sidebar-title">Folders</p>
           <button type="button" className="file-explorer__tree-item" onClick={() => { setPath([]); setSelectedId(null); }}>
-            <FolderIcon className="file-explorer__folder-icon" /> {rootLabel}
+            <FolderIcon className="file-explorer__folder-icon" />
+            <span className="file-explorer__tree-label">{rootLabel}</span>
           </button>
           {visibleSidebarFolders.map((sub) => (
             <button
               key={sub.id}
               type="button"
               className={`file-explorer__tree-item file-explorer__tree-item--nested ${path[0] === sub.id ? 'file-explorer__tree-item--active' : ''}`}
-              onClick={() => openItem(sub, [])}
+              onClick={() => selectItem(sub, [])}
             >
-              <FolderIcon className="file-explorer__folder-icon" /> {sub.name}
+              <FolderIcon className="file-explorer__folder-icon" />
+              <span className="file-explorer__tree-label">{sub.name}</span>
             </button>
           ))}
           {sidebarNestedFolders.map((sub) => (
@@ -168,9 +179,10 @@ const FileExplorer = ({ rootLabel, tree, renderPreview, onGoToDesktop }) => {
               key={sub.id}
               type="button"
               className={`file-explorer__tree-item file-explorer__tree-item--nested file-explorer__tree-item--deep ${path[1] === sub.id ? 'file-explorer__tree-item--active' : ''}`}
-              onClick={() => openItem(sub, [path[0]])}
+              onClick={() => selectItem(sub, [path[0]])}
             >
-              <FolderIcon className="file-explorer__folder-icon" /> {sub.name}
+              <FolderIcon className="file-explorer__folder-icon" />
+              <span className="file-explorer__tree-label">{sub.name}</span>
             </button>
           ))}
         </aside>
@@ -178,8 +190,10 @@ const FileExplorer = ({ rootLabel, tree, renderPreview, onGoToDesktop }) => {
         <div className="file-explorer__main">
           <div className="file-explorer__list-header">
             <span>Name</span>
-            <span>Type</span>
-            <span className="hidden sm:inline">{hasQuery ? 'Location' : 'Date'}</span>
+            <span className="file-explorer__col--type">Type</span>
+            <span className={`file-explorer__col--date ${hasQuery ? '' : 'hidden sm:inline'}`}>
+              {hasQuery ? 'Location' : 'Date'}
+            </span>
           </div>
           {hasQuery ? (
             searchResults.length === 0 ? (
@@ -192,14 +206,16 @@ const FileExplorer = ({ rootLabel, tree, renderPreview, onGoToDesktop }) => {
                       type="button"
                       className={`file-explorer__row ${selectedId === item.id ? 'file-explorer__row--selected' : ''}`}
                       onClick={() => openSearchResult({ item, pathIds })}
-                      onDoubleClick={() => openSearchResult({ item, pathIds })}
+                      onDoubleClick={() => activateItem(item, pathIds)}
                     >
                       <span className="file-explorer__row-name">
                         {item.type === 'folder' ? <FolderIcon className="file-explorer__folder-icon" /> : <FaFileAlt className="h-4 w-4 shrink-0 text-game-blue" />}
                         {item.name}
                       </span>
-                      <span>{item.type === 'folder' ? 'Folder' : item.fileType ?? 'File'}</span>
-                      <span className="hidden sm:inline text-game-ink/60 truncate">
+                      <span className="file-explorer__col--type">
+                        {item.type === 'folder' ? 'Folder' : item.fileType ?? 'File'}
+                      </span>
+                      <span className="file-explorer__col--date hidden sm:inline text-game-ink/60">
                         {getPathLabel(tree, pathIds)}
                       </span>
                     </button>
@@ -214,15 +230,17 @@ const FileExplorer = ({ rootLabel, tree, renderPreview, onGoToDesktop }) => {
                   <button
                     type="button"
                     className={`file-explorer__row ${selectedId === item.id ? 'file-explorer__row--selected' : ''}`}
-                    onClick={() => openItem(item)}
-                    onDoubleClick={() => openItem(item)}
+                    onClick={() => selectItem(item)}
+                    onDoubleClick={() => activateItem(item)}
                   >
                     <span className="file-explorer__row-name">
                       {item.type === 'folder' ? <FolderIcon className="file-explorer__folder-icon" /> : <FaFileAlt className="h-4 w-4 shrink-0 text-game-blue" />}
                       {item.name}
                     </span>
-                    <span>{item.type === 'folder' ? 'Folder' : item.fileType ?? 'File'}</span>
-                    <span className="hidden sm:inline">{item.date ?? '-'}</span>
+                    <span className="file-explorer__col--type">
+                      {item.type === 'folder' ? 'Folder' : item.fileType ?? 'File'}
+                    </span>
+                    <span className="file-explorer__col--date hidden sm:inline">{item.date ?? '-'}</span>
                   </button>
                 </li>
               ))}

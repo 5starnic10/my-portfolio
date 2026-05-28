@@ -1,14 +1,31 @@
 import { NavLink } from 'react-router-dom';
-import { FaGithub, FaLinkedin, FaEnvelope, FaFolder } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaEnvelope, FaFolder, FaFileAlt } from 'react-icons/fa';
 import { useDesktop } from '../../context/DesktopContext';
 import { DESKTOP_TOPICS } from '../../data/desktopTopics';
 
 const Taskbar = () => {
-  const { showIntro, explorer, explorerActions } = useDesktop();
+  const { showIntro, intro, introActions, explorer, explorerActions, fileWindow, fileWindowActions, focusWindow } =
+    useDesktop();
   const time = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 
   const openExplorer = () => {
     if (explorer.minimized) explorerActions.restore();
+    else focusWindow('explorer');
+  };
+
+  const openWelcome = () => {
+    if (!intro.visible) {
+      showIntro();
+      return;
+    }
+    if (intro.minimized) introActions.restore();
+    else focusWindow('intro');
+  };
+
+  const openFileDetail = () => {
+    if (!fileWindow.open) return;
+    if (fileWindow.minimized) fileWindowActions.restore();
+    else focusWindow('file');
   };
 
   return (
@@ -26,6 +43,24 @@ const Taskbar = () => {
           >
             <FaFolder className="sm:hidden" /> File Explorer
           </button>
+          <button
+            type="button"
+            className={`taskbar__tab ${intro.visible && !intro.minimized ? 'taskbar__tab--active' : ''}`}
+            onClick={openWelcome}
+          >
+            <FaFileAlt className="sm:hidden" /> Welcome
+          </button>
+          {fileWindow.open && (
+            <button
+              type="button"
+              className={`taskbar__tab max-w-[10rem] truncate ${!fileWindow.minimized ? 'taskbar__tab--active' : ''}`}
+              onClick={openFileDetail}
+              title={fileWindow.title}
+            >
+              <FaFileAlt className="sm:hidden shrink-0" />{' '}
+              <span className="truncate">{fileWindow.title.replace(/\.(project|exp|role)$/i, '')}</span>
+            </button>
+          )}
           {DESKTOP_TOPICS.map((t) => (
             <NavLink
               key={t.id}

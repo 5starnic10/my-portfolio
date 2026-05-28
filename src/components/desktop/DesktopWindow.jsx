@@ -37,7 +37,9 @@ const DesktopWindow = ({
       style={style}
       role="dialog"
       aria-label={title}
-      onPointerDown={() => onFocus?.()}
+      onPointerDown={(e) => {
+        if (!e.target.closest('.desktop-window__resize')) onFocus?.();
+      }}
     >
       <WindowChrome
         title={title}

@@ -4,13 +4,14 @@ import { experienceExplorerTree } from '../../data/experienceData';
 import ExperienceFilePreview from '../explorer/ExperienceFilePreview';
 
 const Experience = () => {
-  const { goToDesktop } = useDesktop();
+  const { goToDesktop, openFileWindow } = useDesktop();
 
   return (
     <FileExplorer
       rootLabel="Experience"
       tree={experienceExplorerTree}
       onGoToDesktop={goToDesktop}
+      onOpenFile={openFileWindow}
       renderPreview={(d) => <ExperienceFilePreview data={d} />}
     />
   );

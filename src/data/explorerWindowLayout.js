@@ -1,7 +1,7 @@
 export const EXPLORER_WINDOW_KEY = 'portfolio-explorer-window-geometry-v2';
 
-export const EXPLORER_MIN_WIDTH = 400;
-export const EXPLORER_MIN_HEIGHT = 300;
+export const EXPLORER_MIN_WIDTH = 360;
+export const EXPLORER_MIN_HEIGHT = 280;
 
 /** Normal restored window size (not the resize minimum). */
 export const EXPLORER_STANDARD_WIDTH = 920;

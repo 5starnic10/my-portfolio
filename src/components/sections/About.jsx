@@ -53,7 +53,8 @@ const About = () => {
   const hasVisibleContent = showBio || filteredSkills.length > 0;
 
   return (
-    <div className="page-panel p-8 md:p-10">
+    <div className="explorer-folder-page">
+      <div className="page-panel explorer-folder-page__card">
       {!hasVisibleContent ? (
         <SearchEmpty query={query} label="content" />
       ) : (
@@ -101,6 +102,7 @@ const About = () => {
         )}
       </div>
       )}
+      </div>
     </div>
   );
 };
