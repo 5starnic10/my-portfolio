@@ -11,7 +11,7 @@
   }
 
   body {
-    @apply font-sans text-light transition-colors duration-300;
+    @apply font-sans text-game-cream transition-colors duration-300;
     background-color: #17122b;
     background-image:
       radial-gradient(900px circle at 12% 10%, rgba(255, 196, 221, 0.16), transparent 58%),
@@ -60,7 +60,7 @@
   }
 
   .icon-link:hover {
-    @apply border-game-pink/70 bg-game-purple/20 text-game-blush -translate-y-0.5;
+    @apply border-game-pink/70 bg-game-purple/20 text-game-cream -translate-y-0.5;
   }
 
   .page-panel .icon-link {
@@ -232,6 +232,554 @@
 
   .menu-link--active {
     @apply border-game-pink/60 bg-game-blush/50 text-game-purple;
+  }
+
+  /* Desktop wallpaper + cute explorer */
+  .desktop-shell {
+    min-height: 100dvh;
+  }
+
+  .desktop-wallpaper {
+    @apply pointer-events-none fixed inset-0 z-0 overflow-hidden;
+    background-color: #141024;
+  }
+
+  .desktop-wallpaper__gradient {
+    @apply absolute inset-0;
+    background:
+      radial-gradient(ellipse 80% 55% at 15% 8%, rgba(255, 196, 221, 0.22), transparent 55%),
+      radial-gradient(ellipse 70% 50% at 92% 12%, rgba(215, 196, 255, 0.24), transparent 52%),
+      radial-gradient(ellipse 65% 45% at 78% 88%, rgba(184, 220, 255, 0.18), transparent 50%),
+      radial-gradient(ellipse 50% 40% at 42% 55%, rgba(217, 255, 232, 0.08), transparent 45%),
+      linear-gradient(165deg, #1a1430 0%, #17122b 42%, #120e22 100%);
+    animation: wallpaper-glow 18s ease-in-out infinite alternate;
+  }
+
+  .desktop-wallpaper__grid {
+    @apply absolute inset-0 opacity-60;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, black 20%, transparent 75%);
+  }
+
+  .desktop-wallpaper__vignette {
+    @apply absolute inset-0;
+    background: radial-gradient(ellipse at center, transparent 35%, rgba(10, 8, 20, 0.45) 100%);
+  }
+
+  .desktop-wallpaper__arcs {
+    @apply absolute inset-0 w-full h-full opacity-90;
+  }
+
+  .desktop-wallpaper__floats {
+    @apply absolute inset-0;
+  }
+
+  .desktop-wallpaper__sparkle {
+    @apply bg-game-blush/90 shadow-[0_0_14px_rgba(255,216,234,0.5)];
+  }
+
+  .desktop-wallpaper__sticker {
+    @apply text-2xl sm:text-3xl text-game-blush/35 drop-shadow-[0_2px_8px_rgba(255,196,221,0.25)];
+  }
+
+  @keyframes wallpaper-glow {
+    0% {
+      filter: hue-rotate(0deg) brightness(1);
+    }
+    100% {
+      filter: hue-rotate(8deg) brightness(1.06);
+    }
+  }
+
+  .desktop-workspace--home {
+    @apply relative z-10 flex-1 min-h-0 w-full pb-14;
+  }
+
+  .desktop-workspace__stage {
+    @apply absolute inset-0;
+  }
+
+  .desktop-surface {
+    @apply absolute inset-0 z-[5] touch-none select-none pointer-events-none;
+  }
+
+  .desktop-surface .desktop-icon {
+    @apply pointer-events-auto;
+  }
+
+  .desktop-icon {
+    @apply absolute left-0 top-0 z-[1] flex w-[5.5rem] flex-col items-center gap-1.5 rounded-xl border-2 border-transparent bg-transparent p-2 text-center transition-colors cursor-grab active:cursor-grabbing touch-none;
+  }
+
+  .desktop-icon:hover {
+    @apply bg-game-blush/15 border-game-pink/25;
+  }
+
+  .desktop-icon--selected {
+    @apply bg-game-lilac/35 border-game-pink/50 shadow-[0_0_0_2px_rgba(255,196,221,0.35)];
+  }
+
+  .desktop-icon__graphic {
+    @apply flex items-center justify-center rounded-xl p-1 transition-transform;
+  }
+
+  .desktop-icon:hover .desktop-icon__graphic,
+  .desktop-icon--selected .desktop-icon__graphic {
+    @apply scale-105;
+  }
+
+  .desktop-icon__folder {
+    @apply w-12 h-12 sm:w-14 sm:h-14 text-game-purple;
+  }
+
+  .desktop-icon__label {
+    @apply font-display text-[0.7rem] sm:text-xs font-semibold leading-tight text-game-cream px-1;
+    text-shadow: 0 1px 3px rgba(23, 18, 43, 0.85), 0 0 10px rgba(23, 18, 43, 0.5);
+  }
+
+  .desktop-icon--selected .desktop-icon__label {
+    @apply text-game-ink;
+    text-shadow: none;
+  }
+
+  .desktop-windows-layer {
+    @apply absolute inset-0 z-20 pointer-events-none;
+  }
+
+  .desktop-window {
+    @apply absolute flex flex-col rounded-xl border-4 border-game-ink/40 bg-game-panel shadow-game overflow-hidden pointer-events-auto touch-none select-none;
+  }
+
+  .desktop-window--maximized {
+    @apply rounded-lg;
+  }
+
+  .desktop-window__body {
+    @apply flex flex-col flex-1 min-h-0 overflow-hidden text-game-ink;
+  }
+
+  .explorer-window {
+    @apply min-w-0 min-h-0;
+  }
+
+  .desktop-window__resize {
+    @apply absolute z-20;
+  }
+
+  .desktop-window__resize--n {
+    @apply left-2 right-2 top-0 h-2 cursor-n-resize;
+  }
+
+  .desktop-window__resize--s {
+    @apply left-2 right-2 bottom-0 h-2 cursor-s-resize;
+  }
+
+  .desktop-window__resize--e {
+    @apply right-0 top-2 bottom-2 w-2 cursor-e-resize;
+  }
+
+  .desktop-window__resize--w {
+    @apply left-0 top-2 bottom-2 w-2 cursor-w-resize;
+  }
+
+  .desktop-window__resize--ne {
+    @apply right-0 top-0 h-4 w-4 cursor-ne-resize;
+  }
+
+  .desktop-window__resize--nw {
+    @apply left-0 top-0 h-4 w-4 cursor-nw-resize;
+  }
+
+  .desktop-window__resize--se {
+    @apply right-0 bottom-0 h-4 w-4 cursor-se-resize;
+  }
+
+  .desktop-window__resize--sw {
+    @apply left-0 bottom-0 h-4 w-4 cursor-sw-resize;
+  }
+
+  .desktop-wallpaper__title {
+    @apply absolute top-4 sm:top-6 left-0 right-0 z-[6] font-display text-xl sm:text-2xl font-bold text-game-cream text-center drop-shadow-[0_2px_8px_rgba(23,18,43,0.55)] pointer-events-none;
+  }
+
+  .win-explorer {
+    @apply flex flex-col flex-1 min-h-0 w-full overflow-hidden bg-game-panel/95 text-game-ink font-sans;
+  }
+
+  .win-explorer__chrome {
+    @apply shrink-0 border-b-4 border-game-ink/20 bg-gradient-to-r from-game-lilac/55 via-game-blush/45 to-game-sky/45;
+  }
+
+  .win-explorer__nav {
+    @apply flex items-center gap-2 px-3 py-2 border-b-2 border-game-ink/10 bg-game-cream/40;
+  }
+
+  .win-explorer__nav-btn {
+    @apply h-8 w-8 flex items-center justify-center rounded-xl border-2 border-game-ink/15 bg-game-panel text-game-purple transition-all hover:bg-game-lilac/40 hover:border-game-pink/40 disabled:opacity-30;
+  }
+
+  .win-explorer__address {
+    @apply flex-1 flex flex-wrap items-center gap-1 rounded-xl border-2 border-game-ink/15 bg-game-cream/70 px-3 py-1.5 text-sm min-w-0;
+  }
+
+  .win-explorer__address-sep {
+    @apply text-[0.55rem] text-game-purple/50 mx-0.5;
+  }
+
+  .win-explorer__address-crumb {
+    @apply font-medium text-game-purple hover:text-game-ink hover:underline truncate max-w-[9rem];
+  }
+
+  .win-explorer__address-crumb--current {
+    @apply text-game-ink font-semibold no-underline;
+  }
+
+  .win-explorer__search {
+    @apply relative hidden sm:block w-44 shrink-0;
+  }
+
+  .win-explorer__search input {
+    @apply w-full rounded-xl border-2 border-game-ink/15 bg-game-panel/90 py-1.5 pl-3 pr-8 text-sm text-game-ink placeholder:text-game-ink/40;
+  }
+
+  .win-explorer__search input:focus {
+    @apply outline-none border-game-pink/50 ring-2 ring-game-lilac/40;
+  }
+
+  .explorer-search-empty {
+    @apply px-6 py-10 text-center text-sm text-game-ink/60 font-medium;
+  }
+
+  .win-explorer__search-icon {
+    @apply absolute right-2.5 top-1/2 -translate-y-1/2 text-game-purple/60 text-xs;
+  }
+
+  .win-explorer__ribbon {
+    @apply flex flex-wrap gap-2 px-3 py-2 border-b-2 border-game-ink/10 bg-game-blush/25;
+  }
+
+  .win-explorer__ribbon-pill {
+    @apply rounded-full border-2 border-game-ink/15 bg-game-panel/80 px-3 py-1 text-xs font-semibold text-game-purple cursor-default hover:bg-game-lilac/35 hover:border-game-pink/35;
+  }
+
+  .win-explorer__ribbon-pill--muted {
+    @apply opacity-45;
+  }
+
+  .win-explorer__body {
+    @apply flex flex-1 min-h-0;
+  }
+
+  .win-explorer__sidebar {
+    @apply hidden md:block w-40 shrink-0 border-r-2 border-game-ink/15 bg-game-lilac/20 p-2 overflow-y-auto;
+  }
+
+  .win-explorer__sidebar-label {
+    @apply font-pixel text-[0.5rem] uppercase tracking-wider text-game-purple px-2 py-1;
+  }
+
+  .win-explorer__sidebar-link {
+    @apply flex w-full items-center gap-2 rounded-xl px-2 py-2 text-sm font-medium text-game-ink/80 text-left transition-all hover:bg-game-blush/40 hover:text-game-purple;
+  }
+
+  .win-explorer__sidebar-link--nested {
+    @apply pl-4;
+  }
+
+  .win-explorer__sidebar-link--active {
+    @apply border-2 border-game-pink/40 bg-game-blush/50 text-game-ink shadow-game-soft;
+  }
+
+  .win-explorer__sidebar-link svg,
+  .win-explorer__sidebar-link .win-explorer__folder-icon {
+    @apply h-4 w-4 min-h-4 min-w-4 shrink-0 flex-none text-game-purple;
+  }
+
+  .win-explorer__main {
+    @apply flex flex-1 min-h-0 min-w-0 flex-col overflow-hidden bg-game-cream/35;
+  }
+
+  .win-explorer__folder-content {
+    @apply flex flex-1 min-h-0 flex-col p-2 sm:p-3;
+  }
+
+  .win-details__hint {
+    @apply px-4 pt-3 pb-1 text-game-purple/70;
+  }
+
+  .win-details__header {
+    @apply grid grid-cols-[minmax(0,1.5fr)_4rem_10rem_6rem] gap-3 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-game-purple/70 border-b-2 border-game-ink/15 bg-game-lilac/25 sticky top-0;
+  }
+
+  .win-details__list {
+    @apply list-none m-0 p-0;
+  }
+
+  .win-details__row {
+    @apply grid w-full grid-cols-[minmax(0,1.5fr)_4rem_10rem_6rem] gap-3 px-4 py-2.5 text-sm text-left border-b border-game-ink/10 transition-colors hover:bg-game-blush/45 items-center;
+  }
+
+  .win-details__col--name {
+    @apply flex items-center gap-2 truncate font-medium text-game-ink;
+  }
+
+  .win-details__folder-icon {
+    @apply w-8 h-8 shrink-0 text-game-purple;
+  }
+
+  .win-details__sync {
+    @apply inline-flex h-5 w-5 items-center justify-center rounded-full border-2 border-game-pink/30 bg-game-blush/60 text-[0.65rem] text-game-pink;
+  }
+
+  .file-explorer {
+    @apply flex h-full min-h-0 flex-1 flex-col rounded-xl border-2 border-game-ink/20 bg-game-panel/60 overflow-hidden text-game-ink;
+  }
+
+  .file-explorer__toolbar {
+    @apply flex items-center gap-2 px-3 py-2 border-b-2 border-game-ink/15 bg-game-lilac/20 text-sm flex-wrap;
+  }
+
+  .file-explorer__back,
+  .file-explorer__desktop-btn {
+    @apply px-2.5 py-1 rounded-xl border-2 border-game-ink/15 bg-game-panel text-xs font-semibold text-game-purple hover:bg-game-blush/40 hover:border-game-pink/40;
+  }
+
+  .file-explorer__breadcrumb {
+    @apply flex flex-wrap items-center gap-1 min-w-0;
+  }
+
+  .file-explorer__crumb {
+    @apply text-game-purple hover:text-game-ink hover:underline text-xs font-medium;
+  }
+
+  .file-explorer__crumb--current {
+    @apply text-game-ink font-semibold;
+  }
+
+  .file-explorer__crumb-sep {
+    @apply text-[0.5rem] text-game-purple/50;
+  }
+
+  .file-explorer__body {
+    @apply flex flex-col flex-1 min-h-0 lg:grid lg:grid-cols-[9rem_minmax(0,1fr)_minmax(200px,24%)] lg:grid-rows-1 lg:items-stretch;
+  }
+
+  .file-explorer__sidebar {
+    @apply border-b-2 lg:border-b-0 lg:border-r-2 border-game-ink/15 p-2 bg-game-blush/20 shrink-0 lg:w-auto lg:min-w-0;
+  }
+
+  .file-explorer__sidebar-title {
+    @apply font-pixel text-[0.5rem] uppercase tracking-wider text-game-purple mb-1 block px-1;
+  }
+
+  .file-explorer__tree-item {
+    @apply flex w-full items-center gap-2 text-sm font-medium px-2 py-1.5 rounded-xl border-2 border-transparent hover:bg-game-lilac/30 text-left text-game-ink/80;
+  }
+
+  .file-explorer__tree-item svg,
+  .file-explorer__folder-icon {
+    @apply h-4 w-4 min-h-4 min-w-4 shrink-0 flex-none text-game-purple;
+  }
+
+  .file-explorer__tree-item--nested {
+    @apply pl-4;
+  }
+
+  .file-explorer__tree-item--deep {
+    @apply pl-7;
+  }
+
+  .file-explorer__tree-item--active {
+    @apply border-game-pink/45 bg-game-lilac/45 text-game-ink;
+  }
+
+  .file-explorer__main {
+    @apply flex-1 min-w-0 flex flex-col bg-game-cream/25 lg:min-w-0;
+  }
+
+  .file-explorer__list-header {
+    @apply grid grid-cols-[minmax(0,1.75fr)_6.5rem_7.5rem] gap-3 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-game-purple/70 border-b-2 border-game-ink/15 bg-game-lilac/20;
+  }
+
+  .file-explorer__list {
+    @apply flex-1 overflow-y-auto list-none m-0 p-0;
+  }
+
+  .file-explorer__row {
+    @apply grid w-full grid-cols-[minmax(0,1.75fr)_6.5rem_7.5rem] gap-3 px-4 py-2 text-sm text-left border-b border-game-ink/10 hover:bg-game-blush/40 items-center transition-colors;
+  }
+
+  .file-explorer__row--selected {
+    @apply bg-game-lilac/40 outline outline-2 -outline-offset-2 outline-game-pink/35;
+  }
+
+  .file-explorer__row-name {
+    @apply flex items-center gap-2 truncate font-medium min-w-0;
+  }
+
+  .file-explorer__row-name svg,
+  .file-explorer__row-name .file-explorer__folder-icon {
+    @apply h-4 w-4 min-h-4 min-w-4 shrink-0 flex-none;
+  }
+
+  .file-explorer__preview {
+    @apply border-t-2 lg:border-t-0 lg:border-l-2 border-game-ink/15 flex flex-col min-h-0 min-w-0 bg-game-lilac/20 lg:min-h-full;
+  }
+
+  .file-explorer__preview-label {
+    @apply shrink-0 font-pixel text-[0.5rem] uppercase tracking-wider text-game-purple px-3 py-2 border-b-2 border-game-ink/15 bg-game-lilac/20;
+  }
+
+  .file-explorer__preview-content {
+    @apply flex flex-1 flex-col min-h-0 overflow-y-auto;
+  }
+
+  .file-explorer__preview-empty {
+    @apply flex flex-1 items-center justify-center text-sm text-game-ink/50 text-center p-4;
+  }
+
+  .explorer-preview-card {
+    @apply flex min-h-full w-full flex-1 flex-col p-4;
+  }
+
+  .explorer-preview-card__image {
+    @apply w-full rounded border mb-3 aspect-video object-cover;
+  }
+
+  .explorer-preview-card__title {
+    @apply text-xl font-bold text-game-ink mb-2;
+  }
+
+  .explorer-preview-card__text {
+    @apply text-sm text-game-ink/75 mb-3;
+  }
+
+  .os-window {
+    @apply min-w-0 min-h-0;
+  }
+
+  .os-window__titlebar {
+    @apply flex justify-between items-center px-4 py-2 border-b-4 border-game-ink/25 bg-gradient-to-r from-game-lilac/50 via-game-blush/40 to-game-sky/40 cursor-grab active:cursor-grabbing touch-none;
+  }
+
+  .os-window__title-group {
+    @apply flex items-center gap-2;
+  }
+
+  .os-window__title {
+    @apply font-display font-semibold text-game-ink;
+  }
+
+  .os-window__controls {
+    @apply flex gap-1;
+  }
+
+  .os-window__control {
+    @apply h-8 w-8 rounded-lg border-2 border-game-ink/30 bg-game-panel font-bold text-sm text-game-ink hover:bg-game-lilac/30;
+  }
+
+  .os-window__control--close:hover {
+    @apply bg-game-pink/50;
+  }
+
+  .os-window__body {
+    @apply flex-1 min-h-0 overflow-hidden text-game-ink;
+  }
+
+  .os-window__file-surface--intro {
+    @apply overflow-y-auto p-4 sm:p-6;
+  }
+
+  .intro-welcome {
+    @apply text-game-ink;
+  }
+
+  .intro-welcome__layout {
+    @apply flex flex-col lg:flex-row lg:items-start gap-8;
+  }
+
+  .intro-welcome__polaroid {
+    @apply shrink-0 self-start w-fit max-w-full rotate-[-2deg] bg-game-cream border-4 border-game-ink/25 p-3 pb-4 shadow-md m-0;
+  }
+
+  .intro-welcome__photo {
+    @apply w-40 h-40 sm:w-48 sm:h-48 object-cover block;
+  }
+
+  .intro-welcome__caption {
+    @apply text-center mt-2 px-1 font-display text-sm text-game-ink/70;
+  }
+
+  .intro-welcome__headline-wrap {
+    @apply mb-4 rounded-2xl border-4 border-game-pink/45 bg-gradient-to-r from-game-blush/70 via-game-lilac/55 to-game-sky/50 px-5 py-4 shadow-game-soft;
+  }
+
+  .intro-welcome__headline {
+    @apply font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold leading-tight text-game-ink text-center sm:text-left;
+    text-shadow: 0 2px 0 rgba(255, 255, 255, 0.35);
+  }
+
+  .intro-welcome__title {
+    @apply font-display text-3xl sm:text-4xl font-bold text-game-purple mb-1;
+  }
+
+  .intro-welcome__subtitle {
+    @apply text-game-purple font-semibold text-lg;
+  }
+
+  .intro-welcome__body {
+    @apply space-y-3 text-game-ink/80 leading-relaxed;
+  }
+
+  .intro-welcome__links {
+    @apply flex flex-wrap gap-2 pt-2;
+  }
+
+  .intro-welcome__link {
+    @apply inline-flex items-center gap-2 rounded-xl border-2 border-game-ink/15 bg-game-blush/30 px-3 py-2 text-sm font-medium text-game-ink hover:bg-game-lilac/30 hover:text-game-purple;
+  }
+
+  .taskbar {
+    @apply fixed bottom-0 left-0 right-0 z-50 h-14 flex items-center justify-between border-t-4 border-game-ink bg-game-night/90 backdrop-blur-md px-2 sm:px-4;
+  }
+
+  .taskbar__start {
+    @apply flex items-center gap-2 min-w-0;
+  }
+
+  .taskbar__brand {
+    @apply flex items-center gap-2 rounded-xl border-2 border-game-pink/30 bg-game-purple/20 px-2 py-1.5 text-game-cream hover:border-game-pink/50;
+  }
+
+  .taskbar__logo {
+    @apply h-7 w-7 flex items-center justify-center rounded-lg border-2 border-game-pink/40 bg-game-purple/25 font-pixel text-[0.45rem] text-game-cream;
+  }
+
+  .taskbar__nav {
+    @apply flex gap-1 overflow-x-auto no-scrollbar;
+  }
+
+  .taskbar__tab {
+    @apply shrink-0 rounded-lg px-2 sm:px-3 py-1.5 text-xs sm:text-sm text-game-cream/75 hover:bg-game-purple/15 hover:text-game-blush border-2 border-transparent;
+  }
+
+  .taskbar__tab--active {
+    @apply border-game-pink/45 bg-game-blush/85 text-game-ink;
+  }
+
+  .taskbar__tray {
+    @apply flex items-center gap-2 shrink-0;
+  }
+
+  .taskbar__tray-icon {
+    @apply p-1.5 text-game-cream/70 hover:text-game-blush;
+  }
+
+  .taskbar__clock {
+    @apply font-pixel text-[0.5rem] text-game-cream/60;
   }
 }
 

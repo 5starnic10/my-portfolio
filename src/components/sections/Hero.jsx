@@ -55,23 +55,23 @@ const Hero = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.7 }}
             >
-              Aspiring Software Developer and UI/UX Designer
+              Software Engineer and UI/UX Designer
             </motion.h2>
             <motion.p
-              className="text-lg text-game-ink/75 max-w-xl mx-auto md:mx-0"
+              className="text-lg text-game-ink/80 max-w-xl mx-auto md:mx-0"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.45, duration: 0.7 }}
             >
-              I'm also interested in product management and how thoughtful products connect user needs, business goals, and technical execution.
+              Welcome to my portfolio! I build playful, polished digital experiences where code and design meet, with thoughtful details and a soft, colorful touch.
             </motion.p>
             <motion.p
-              className="text-lg text-game-ink/80 mb-8 max-w-xl mx-auto md:mx-0"
+              className="text-lg text-game-ink/75 mb-8 max-w-xl mx-auto md:mx-0"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.7 }}
             >
-              Welcome to my portfolio! I build playful, polished digital experiences where code and design meet, with thoughtful details and a soft, colorful touch.
+              I'm also interested in product management and how thoughtful products connect user needs, business goals, and technical execution.
             </motion.p>
             <motion.div
               className="flex justify-center md:justify-start gap-4 mb-6"
