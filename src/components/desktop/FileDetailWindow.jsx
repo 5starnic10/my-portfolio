@@ -1,26 +1,31 @@
-import { useCallback, useLayoutEffect, useRef } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { useDesktop } from '../../context/DesktopContext';
 import {
   FILE_MIN_HEIGHT,
   FILE_MIN_WIDTH,
   geometryForFilePayload,
   geometryFromMeasuredContent,
+  loadFileWindowGeometry,
+  saveFileWindowGeometry,
 } from '../../data/fileWindowLayout';
 import ExperienceFilePreview from '../explorer/ExperienceFilePreview';
+import HobbyFilePreview from '../explorer/HobbyFilePreview';
 import ProjectFilePreview from '../explorer/ProjectFilePreview';
+import TravelPhotoPreview from '../explorer/TravelPhotoPreview';
 import DesktopWindow from './DesktopWindow';
 import { useWindowFrame } from '../../hooks/useWindowFrame';
 
 const FileDetailWindow = ({ boundsRef }) => {
   const { fileWindow, fileWindowActions, focusedWindow, focusWindow } = useDesktop();
   const bodyRef = useRef(null);
+  const hasAutoSizedRef = useRef(false);
 
   const loadGeometry = useCallback(
-    (bounds) => geometryForFilePayload(bounds, fileWindow.payload),
+    (bounds) => loadFileWindowGeometry(bounds, fileWindow.payload),
     [fileWindow.payload],
   );
 
-  const saveGeometry = useCallback(() => {}, []);
+  const saveGeometry = useCallback((geometry) => saveFileWindowGeometry(geometry), []);
 
   const frame = useWindowFrame({
     boundsRef,
@@ -32,22 +37,26 @@ const FileDetailWindow = ({ boundsRef }) => {
     saveGeometry,
   });
 
+  useEffect(() => {
+    hasAutoSizedRef.current = false;
+  }, [fileWindow.title]);
+
   useLayoutEffect(() => {
     if (!fileWindow.open || fileWindow.minimized || fileWindow.maximized || !frame.ready) return;
+    if (hasAutoSizedRef.current) return;
 
     const bounds = frame.readBounds();
-    frame.setGeometry(frame.clampGeometry(geometryForFilePayload(bounds, fileWindow.payload), bounds));
-  }, [fileWindow.title, fileWindow.open, fileWindow.minimized, fileWindow.maximized, frame.ready, fileWindow.payload]);
-
-  useLayoutEffect(() => {
-    if (!fileWindow.open || fileWindow.minimized || fileWindow.maximized || !frame.ready) return;
-
     const card = bodyRef.current?.querySelector('.explorer-preview-card');
-    if (!card) return;
 
-    const bounds = frame.readBounds();
-    const next = geometryFromMeasuredContent(bounds, card.scrollWidth, card.scrollHeight);
+    if (!card) {
+      frame.setGeometry(frame.clampGeometry(geometryForFilePayload(bounds, fileWindow.payload), bounds));
+      hasAutoSizedRef.current = true;
+      return;
+    }
+
+    const next = geometryFromMeasuredContent(bounds, card.offsetWidth, card.offsetHeight);
     frame.setGeometry(frame.clampGeometry(next, bounds));
+    hasAutoSizedRef.current = true;
   }, [fileWindow.title, fileWindow.open, fileWindow.minimized, fileWindow.maximized, frame.ready, fileWindow.payload]);
 
   const handleMaximize = () => {
@@ -80,6 +89,10 @@ const FileDetailWindow = ({ boundsRef }) => {
         <div ref={bodyRef} className="file-detail-window__body explorer-scroll">
           {payload?.kind === 'project' ? (
             <ProjectFilePreview project={payload.data} />
+          ) : payload?.kind === 'travel-photo' ? (
+            <TravelPhotoPreview data={payload.data} />
+          ) : payload?.kind === 'hobby' ? (
+            <HobbyFilePreview data={payload?.data} />
           ) : (
             <ExperienceFilePreview data={payload?.data} />
           )}

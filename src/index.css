@@ -131,6 +131,147 @@
     @apply overflow-visible;
   }
 
+  .explorer-about-card {
+    @apply max-w-3xl;
+    padding: clamp(0.75rem, 2vw, 2rem);
+  }
+
+  .explorer-about__heading {
+    font-size: clamp(1.35rem, 2.3vw, 2.4rem);
+    line-height: 1.1;
+  }
+
+  .explorer-about__subheading {
+    font-size: clamp(1.05rem, 1.7vw, 1.6rem);
+    line-height: 1.15;
+  }
+
+  .explorer-about__body {
+    @apply text-sm sm:text-base text-game-ink/80 leading-relaxed;
+  }
+
+  .explorer-about__hint {
+    @apply text-xs sm:text-sm text-game-ink/60 mb-2;
+  }
+
+  .explorer-about__hobbies {
+    @apply rounded-2xl border-2 border-dashed border-game-purple/30 bg-game-lilac/15 p-3;
+  }
+
+  .explorer-about__hobbies-label {
+    @apply text-[0.65rem] font-semibold uppercase tracking-wider text-game-purple mb-1;
+  }
+
+  .explorer-about-card .skill-badge {
+    @apply px-2 py-0.5 text-[0.7rem];
+  }
+
+  @media (max-height: 560px) {
+    .explorer-about-card {
+      padding: 0.6rem 0.75rem;
+    }
+
+    .explorer-about__hint {
+      @apply mb-1;
+    }
+
+    .explorer-about__hobbies {
+      @apply p-2;
+    }
+  }
+
+  .win-explorer__folder-content:has(.explorer-folder-page--contact) {
+    @apply items-center justify-center overflow-hidden p-2 sm:p-3;
+  }
+
+  .explorer-folder-page--contact {
+    @apply flex h-full min-h-0 w-full max-h-full items-center justify-center;
+  }
+
+  .explorer-contact-card {
+    @apply relative w-full max-w-md max-h-full shrink-0 overflow-hidden rounded-2xl border-[3px] border-game-ink/35 bg-game-panel text-game-ink shadow-game;
+    padding: 0.75rem 1rem 1rem;
+  }
+
+  .explorer-contact-card::before {
+    content: '';
+    @apply pointer-events-none absolute inset-1.5 rounded-[0.85rem] border border-game-ink/10;
+  }
+
+  .explorer-contact-card > * {
+    @apply relative z-[1];
+  }
+
+  .explorer-contact__header {
+    @apply mb-2 text-center;
+  }
+
+  .explorer-contact__icon-wrap {
+    @apply mb-1 inline-flex rounded-full border-[3px] border-game-ink bg-gradient-to-r from-game-pink via-game-lilac to-game-blue p-2;
+  }
+
+  .explorer-contact__icon {
+    @apply text-lg text-game-ink;
+  }
+
+  .explorer-contact__title {
+    @apply mb-0.5 font-display text-lg font-bold leading-tight text-game-pink sm:text-xl;
+  }
+
+  .explorer-contact__intro {
+    @apply text-xs leading-snug text-game-ink/75 sm:text-sm;
+  }
+
+  .explorer-contact__form {
+    @apply mt-2 space-y-2;
+  }
+
+  .explorer-contact__form label {
+    @apply mb-0.5 block text-xs font-medium text-game-ink/85;
+  }
+
+  .explorer-contact-card .game-input {
+    @apply rounded-xl border-2 border-game-ink/15 px-2.5 py-1.5 text-sm;
+  }
+
+  .explorer-contact-card textarea.game-input {
+    @apply min-h-[3.25rem] resize-none py-1.5;
+  }
+
+  .explorer-contact-card .game-btn {
+    @apply rounded-xl border-[3px] px-4 py-2 text-sm font-semibold;
+  }
+
+  @media (max-height: 520px) {
+    .explorer-contact__icon-wrap {
+      @apply hidden;
+    }
+
+    .explorer-contact__header {
+      @apply mb-1;
+    }
+
+    .explorer-contact__title {
+      @apply text-base;
+    }
+
+    .explorer-contact__intro {
+      @apply text-[0.65rem] leading-tight;
+    }
+
+    .explorer-contact-card {
+      padding: 0.5rem 0.75rem 0.75rem;
+    }
+
+    .explorer-contact__form {
+      @apply space-y-1.5;
+    }
+
+    .explorer-contact-card textarea.game-input {
+      @apply min-h-[2.5rem];
+    }
+  }
+
   .game-chip {
     @apply inline-flex items-center gap-2 rounded-full border-2 border-game-ink/15 bg-game-blush/60 px-3 py-1 font-pixel text-[0.55rem] uppercase tracking-[0.12em] text-game-ink;
   }
@@ -425,39 +566,61 @@
   }
 
   .desktop-window__resize {
-    @apply absolute z-30 touch-none select-none pointer-events-auto;
+    @apply absolute z-40 touch-none select-none pointer-events-auto;
   }
 
   .desktop-window__resize--n {
-    @apply left-0 right-0 top-0 h-3 cursor-n-resize;
+    @apply left-0 right-0 top-0 h-2 cursor-n-resize;
   }
 
   .desktop-window__resize--s {
-    @apply left-0 right-0 bottom-0 h-3 cursor-s-resize;
+    @apply left-0 right-0 bottom-0 h-2 cursor-s-resize;
   }
 
   .desktop-window__resize--e {
-    @apply right-0 top-0 bottom-0 w-3 cursor-e-resize;
+    @apply right-0 top-0 bottom-0 w-2 cursor-e-resize;
   }
 
   .desktop-window__resize--w {
-    @apply left-0 top-0 bottom-0 w-3 cursor-w-resize;
+    @apply left-0 top-0 bottom-0 w-2 cursor-w-resize;
   }
 
   .desktop-window__resize--ne {
-    @apply right-0 top-0 h-5 w-5 cursor-ne-resize;
+    @apply right-0 top-0 z-50 h-4 w-4 cursor-ne-resize;
   }
 
   .desktop-window__resize--nw {
-    @apply left-0 top-0 h-5 w-5 cursor-nw-resize;
+    @apply left-0 top-0 z-50 h-4 w-4 cursor-nw-resize;
   }
 
   .desktop-window__resize--se {
-    @apply right-0 bottom-0 z-40 h-6 w-6 cursor-se-resize;
+    @apply right-0 bottom-0 z-50 h-5 w-5 cursor-se-resize;
   }
 
   .desktop-window__resize--sw {
-    @apply left-0 bottom-0 h-5 w-5 cursor-sw-resize;
+    @apply left-0 bottom-0 z-50 h-4 w-4 cursor-sw-resize;
+  }
+
+  @media (pointer: fine) {
+    .desktop-window__resize--n,
+    .desktop-window__resize--s {
+      @apply h-3;
+    }
+
+    .desktop-window__resize--e,
+    .desktop-window__resize--w {
+      @apply w-3;
+    }
+
+    .desktop-window__resize--ne,
+    .desktop-window__resize--nw,
+    .desktop-window__resize--sw {
+      @apply h-6 w-6;
+    }
+
+    .desktop-window__resize--se {
+      @apply h-7 w-7;
+    }
   }
 
   .desktop-wallpaper__title {
@@ -579,6 +742,8 @@
 
   .win-details {
     @apply flex min-h-0 flex-1 flex-col overflow-hidden;
+    container-type: inline-size;
+    container-name: win-details;
   }
 
   .win-details__list {
@@ -590,15 +755,49 @@
   }
 
   .win-details__header {
-    @apply grid grid-cols-[minmax(0,1.5fr)_4rem_10rem_6rem] gap-3 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-game-purple/70 border-b-2 border-game-ink/15 bg-game-lilac/25 sticky top-0;
+    @apply grid gap-x-2 gap-y-1 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-game-purple/70 border-b-2 border-game-ink/15 bg-game-lilac/25 sticky top-0;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 3.5rem) minmax(0, 7rem) minmax(0, 5rem);
   }
 
   .win-details__row {
-    @apply grid w-full grid-cols-[minmax(0,1.5fr)_4rem_10rem_6rem] gap-3 px-4 py-2.5 text-sm text-left border-b border-game-ink/10 transition-colors hover:bg-game-blush/45 items-center;
+    @apply grid w-full min-w-0 gap-x-2 gap-y-1 px-3 py-2.5 text-sm text-left border-b border-game-ink/10 transition-colors hover:bg-game-blush/45 items-center;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 3.5rem) minmax(0, 7rem) minmax(0, 5rem);
   }
 
   .win-details__col--name {
-    @apply flex items-center gap-2 truncate font-medium text-game-ink;
+    @apply flex min-w-0 items-center gap-2 font-medium text-game-ink;
+  }
+
+  .win-details__col--name > span:last-child {
+    @apply min-w-0 truncate;
+  }
+
+  .win-details__col--status,
+  .win-details__col--date,
+  .win-details__col--type {
+    @apply min-w-0 truncate text-left;
+  }
+
+  @container win-details (max-width: 520px) {
+    .win-details__header,
+    .win-details__row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3.5rem) minmax(0, 6.5rem);
+    }
+
+    .win-details__col--type {
+      display: none;
+    }
+  }
+
+  @container win-details (max-width: 380px) {
+    .win-details__header,
+    .win-details__row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3.5rem);
+    }
+
+    .win-details__col--date {
+      display: none;
+    }
   }
 
   .win-details__folder-icon {
@@ -651,16 +850,29 @@
   }
 
   .file-explorer__tree-item {
-    @apply flex w-full min-w-0 max-w-full items-start gap-2 text-sm font-medium px-2.5 py-1.5 rounded-xl border-2 border-transparent hover:bg-game-lilac/30 text-left text-game-ink/80;
+    @apply flex w-full min-w-0 max-w-full items-center gap-1.5 text-sm font-medium px-2 py-1.5 rounded-xl border-2 border-transparent hover:bg-game-lilac/30 text-left text-game-ink/80 overflow-visible;
   }
 
   .file-explorer__tree-label {
-    @apply min-w-0 flex-1 break-words leading-snug text-left;
+    @apply min-w-0 flex-1 truncate leading-none text-left;
   }
 
   .file-explorer__tree-item svg,
-  .file-explorer__folder-icon {
+  .file-explorer__folder-icon,
+  .file-explorer__tree-file-icon {
     @apply h-4 w-4 min-h-4 min-w-4 shrink-0 flex-none text-game-purple;
+  }
+
+  .file-explorer__tree-file-icon {
+    @apply text-game-blue;
+  }
+
+  .file-explorer__tree-chevron--spacer {
+    @apply invisible;
+  }
+
+  .file-explorer__tree-item--deeper {
+    padding-left: 2.75rem;
   }
 
   .file-explorer__tree-item--nested {
@@ -672,17 +884,19 @@
   }
 
   .file-explorer__tree-item--active {
-    @apply border-transparent bg-game-lilac/45 text-game-ink outline outline-2 -outline-offset-2 outline-game-pink/35;
+    @apply border-game-pink/35 bg-game-lilac/45 text-game-ink shadow-[inset_0_0_0_1px_rgba(255,196,221,0.5)];
   }
 
   .file-explorer__main {
     @apply flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-game-cream/25 lg:min-w-0;
+    container-type: inline-size;
+    container-name: file-list;
   }
 
   .file-explorer__list-header,
   .file-explorer__row {
-    @apply grid w-full items-center gap-x-4 px-4;
-    grid-template-columns: minmax(0, 1fr) 8.25rem 10.75rem;
+    @apply grid w-full min-w-0 items-center gap-x-2 px-3;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 6.5rem) minmax(0, 7.5rem);
   }
 
   .file-explorer__list-header {
@@ -697,20 +911,40 @@
     @apply py-2 text-sm text-left border-b border-game-ink/10 hover:bg-game-blush/40 transition-colors;
   }
 
+  .file-explorer__col--name {
+    @apply min-w-0 truncate;
+  }
+
   .file-explorer__col--type,
   .file-explorer__col--date {
-    @apply whitespace-nowrap justify-self-start text-left text-game-ink/75;
+    @apply min-w-0 truncate justify-self-start self-center text-left text-sm leading-tight text-game-ink/75;
   }
 
   .file-explorer__list-header .file-explorer__col--type,
-  .file-explorer__list-header .file-explorer__col--date {
+  .file-explorer__list-header .file-explorer__col--date,
+  .file-explorer__list-header .file-explorer__col--name {
     @apply text-game-purple/70;
   }
 
-  @media (max-width: 639px) {
+  @container file-list (max-width: 480px) {
     .file-explorer__list-header,
     .file-explorer__row {
-      grid-template-columns: minmax(0, 1fr) 8.25rem;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 5.75rem);
+    }
+
+    .file-explorer__col--date {
+      display: none;
+    }
+  }
+
+  @container file-list (max-width: 300px) {
+    .file-explorer__list-header,
+    .file-explorer__row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .file-explorer__col--type {
+      display: none;
     }
   }
 
@@ -719,7 +953,31 @@
   }
 
   .file-explorer__row-name {
-    @apply flex items-center gap-2 truncate font-medium min-w-0;
+    @apply flex min-w-0 items-center gap-2 font-medium;
+  }
+
+  .file-explorer__row--nested {
+    @apply bg-game-cream/20;
+  }
+
+  .file-explorer__row--nested .file-explorer__row-name {
+    padding-left: 1.25rem;
+  }
+
+  .file-explorer__expand {
+    @apply flex h-4 w-4 shrink-0 items-center justify-center text-[0.6rem] text-game-purple/70;
+  }
+
+  .file-explorer__expand--spacer {
+    @apply invisible;
+  }
+
+  .file-explorer__tree-chevron {
+    @apply flex h-4 w-4 shrink-0 items-center justify-center text-[0.6rem] text-game-purple/70;
+  }
+
+  .file-explorer__file-label {
+    @apply min-w-0 truncate;
   }
 
   .file-explorer__row-name svg,
@@ -751,6 +1009,10 @@
     @apply w-full rounded border mb-3 aspect-video object-cover;
   }
 
+  .explorer-preview-card--photo .explorer-preview-card__image {
+    @apply mx-auto w-auto max-w-full max-h-72 object-contain sm:max-h-80;
+  }
+
   .explorer-preview-card__title {
     @apply text-xl font-bold text-game-ink mb-2;
   }
@@ -760,15 +1022,19 @@
   }
 
   .file-detail-window__body {
-    @apply flex-1 min-h-0 overflow-x-hidden overflow-y-auto explorer-scroll p-4 sm:p-6;
+    @apply flex min-h-0 flex-1 flex-col items-start overflow-x-hidden overflow-y-auto explorer-scroll p-4 sm:p-5;
   }
 
   .file-detail-window__body .explorer-preview-card {
-    @apply w-full max-w-xl;
+    @apply w-full max-w-full;
   }
 
-  .file-detail-window__body .explorer-preview-card__image {
-    @apply w-full max-h-48 sm:max-h-56 object-cover;
+  .file-detail-window__body .explorer-preview-card--photo {
+    @apply items-center;
+  }
+
+  .file-detail-window__body .explorer-preview-card--photo .explorer-preview-card__image {
+    @apply mx-auto mb-3 h-auto w-auto max-h-[min(70vh,36rem)] max-w-full object-contain;
   }
 
   .file-detail-window .desktop-window__body {

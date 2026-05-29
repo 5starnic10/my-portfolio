@@ -55,7 +55,12 @@ const DesktopWindow = ({
           <div
             key={dir}
             className={`desktop-window__resize desktop-window__resize--${dir}`}
-            onPointerDown={(e) => onResizeStart(dir, e)}
+            onPointerDown={(e) => {
+              if (e.button !== 0) return;
+              onFocus?.();
+              e.currentTarget.setPointerCapture(e.pointerId);
+              onResizeStart(dir, e);
+            }}
             aria-hidden="true"
           />
         ))}

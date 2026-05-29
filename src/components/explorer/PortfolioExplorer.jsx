@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { FaArrowLeft, FaChevronRight, FaDesktop, FaFolder, FaSearch, FaUser, FaBriefcase, FaEnvelope } from 'react-icons/fa';
+import { FaArrowLeft, FaChevronRight, FaDesktop, FaFolder, FaSearch, FaUser, FaBriefcase, FaPalette, FaEnvelope } from 'react-icons/fa';
 import FolderIcon from '../ui/FolderIcon';
 import { ExplorerSearchProvider } from '../../context/ExplorerSearchContext';
 import { useDesktop } from '../../context/DesktopContext';
@@ -11,12 +11,14 @@ import About from '../sections/About';
 import Projects from '../sections/Projects';
 import Experience from '../sections/Experience';
 import Contact from '../sections/Contact';
+import Hobbies from '../sections/Hobbies';
 
 const SIDEBAR = [
   { path: '/', label: 'Desktop', icon: FaDesktop },
   { path: '/about', label: 'About Me', icon: FaUser },
   { path: '/projects', label: 'Projects', icon: FaFolder },
   { path: '/experience', label: 'Experience', icon: FaBriefcase },
+  { path: '/hobbies', label: 'Hobbies', icon: FaPalette },
   { path: '/contact', label: 'Contact', icon: FaEnvelope },
 ];
 
@@ -24,6 +26,7 @@ const CONTENT = {
   '/about': About,
   '/projects': Projects,
   '/experience': Experience,
+  '/hobbies': Hobbies,
   '/contact': Contact,
 };
 

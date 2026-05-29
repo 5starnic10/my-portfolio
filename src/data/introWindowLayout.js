@@ -18,9 +18,24 @@ export const defaultIntroGeometry = (bounds) => {
   };
 };
 
-/** Welcome window always opens centered; position is not persisted. */
-export const loadIntroGeometry = (bounds) => defaultIntroGeometry(bounds);
+export const loadIntroGeometry = (bounds) => {
+  try {
+    const raw = localStorage.getItem(INTRO_WINDOW_KEY);
+    if (!raw) return defaultIntroGeometry(bounds);
+    const saved = JSON.parse(raw);
+    if (saved?.width >= INTRO_MIN_WIDTH && saved?.height >= INTRO_MIN_HEIGHT) {
+      return saved;
+    }
+  } catch {
+    /* ignore */
+  }
+  return defaultIntroGeometry(bounds);
+};
 
-export const saveIntroGeometry = () => {
-  /* intro position stays centered on each open */
+export const saveIntroGeometry = (geometry) => {
+  try {
+    localStorage.setItem(INTRO_WINDOW_KEY, JSON.stringify(geometry));
+  } catch {
+    /* ignore */
+  }
 };

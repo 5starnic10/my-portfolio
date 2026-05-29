@@ -58,7 +58,7 @@ const Taskbar = () => {
               title={fileWindow.title}
             >
               <FaFileAlt className="sm:hidden shrink-0" />{' '}
-              <span className="truncate">{fileWindow.title.replace(/\.(project|exp|role)$/i, '')}</span>
+              <span className="truncate">{fileWindow.title.replace(/\.(project|exp|role|hobby|photo)$/i, '')}</span>
             </button>
           )}
           {DESKTOP_TOPICS.map((t) => (

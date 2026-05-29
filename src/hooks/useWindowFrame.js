@@ -5,6 +5,17 @@ const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 const BOUNDS_READY_WIDTH = 520;
 const BOUNDS_READY_HEIGHT = 380;
 
+const RESIZE_CURSORS = {
+  n: 'ns-resize',
+  s: 'ns-resize',
+  e: 'ew-resize',
+  w: 'ew-resize',
+  ne: 'nesw-resize',
+  nw: 'nwse-resize',
+  se: 'nwse-resize',
+  sw: 'nesw-resize',
+};
+
 export const useWindowFrame = ({
   boundsRef,
   minimized,
@@ -37,11 +48,19 @@ export const useWindowFrame = ({
     [minWidth, minHeight, readBounds],
   );
 
+  const clearInteraction = useCallback(() => {
+    interactionRef.current = null;
+    document.body.style.removeProperty('cursor');
+    document.body.style.removeProperty('user-select');
+  }, []);
+
   useEffect(() => {
     const el = boundsRef.current;
     if (!el) return undefined;
 
     const sync = () => {
+      if (interactionRef.current) return;
+
       const bounds = readBounds();
       const boundsReady = bounds.width >= BOUNDS_READY_WIDTH && bounds.height >= BOUNDS_READY_HEIGHT;
 
@@ -62,12 +81,13 @@ export const useWindowFrame = ({
 
   useEffect(() => {
     if (!geometry || maximized || minimized) return;
+    if (interactionRef.current) return;
     if (geometry.width <= minWidth + 40 && geometry.height <= minHeight + 40) return;
     saveGeometry(geometry);
   }, [geometry, maximized, minimized, minHeight, minWidth, saveGeometry]);
 
   useEffect(() => {
-    if (minimized || maximized || !geometry) return;
+    if (minimized || maximized || !geometry || interactionRef.current) return;
     if (geometry.width > minWidth + 40 && geometry.height > minHeight + 40) return;
     const bounds = readBounds();
     if (bounds.width < BOUNDS_READY_WIDTH) return;
@@ -78,18 +98,17 @@ export const useWindowFrame = ({
     ? (() => {
         const bounds = readBounds();
         const margin = 10;
-        return clampGeometry({
-          x: margin,
-          y: margin,
-          width: bounds.width - margin * 2,
-          height: bounds.height - margin * 2,
-        }, bounds);
+        return clampGeometry(
+          {
+            x: margin,
+            y: margin,
+            width: bounds.width - margin * 2,
+            height: bounds.height - margin * 2,
+          },
+          bounds,
+        );
       })()
     : geometry;
-
-  const endInteraction = useCallback(() => {
-    interactionRef.current = null;
-  }, []);
 
   const onPointerMove = useCallback(
     (e) => {
@@ -102,12 +121,15 @@ export const useWindowFrame = ({
 
       if (session.type === 'move') {
         setGeometry(
-          clampGeometry({
-            x: session.origin.x + dx,
-            y: session.origin.y + dy,
-            width: session.origin.width,
-            height: session.origin.height,
-          }, bounds),
+          clampGeometry(
+            {
+              x: session.origin.x + dx,
+              y: session.origin.y + dy,
+              width: session.origin.width,
+              height: session.origin.height,
+            },
+            bounds,
+          ),
         );
         return;
       }
@@ -132,23 +154,29 @@ export const useWindowFrame = ({
   );
 
   useEffect(() => {
-    const handleUp = () => endInteraction();
-    window.addEventListener('pointermove', onPointerMove);
-    window.addEventListener('pointerup', handleUp);
-    window.addEventListener('pointercancel', handleUp);
+    const handleMove = (e) => onPointerMove(e);
+    const handleUp = () => clearInteraction();
+
+    window.addEventListener('pointermove', handleMove, { capture: true });
+    window.addEventListener('pointerup', handleUp, { capture: true });
+    window.addEventListener('pointercancel', handleUp, { capture: true });
+
     return () => {
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerup', handleUp);
-      window.removeEventListener('pointercancel', handleUp);
+      window.removeEventListener('pointermove', handleMove, { capture: true });
+      window.removeEventListener('pointerup', handleUp, { capture: true });
+      window.removeEventListener('pointercancel', handleUp, { capture: true });
+      clearInteraction();
     };
-  }, [endInteraction, onPointerMove]);
+  }, [clearInteraction, onPointerMove]);
 
   const startMove = useCallback(
     (e) => {
       if (maximized || minimized || !geometry || e.button !== 0) return;
       if (e.target.closest('button')) return;
       e.preventDefault();
-      e.currentTarget.setPointerCapture?.(e.pointerId);
+      e.stopPropagation();
+      document.body.style.userSelect = 'none';
+      document.body.style.cursor = 'grabbing';
       interactionRef.current = {
         type: 'move',
         startX: e.clientX,
@@ -164,7 +192,8 @@ export const useWindowFrame = ({
       if (maximized || minimized || !geometry || e.button !== 0) return;
       e.preventDefault();
       e.stopPropagation();
-      e.currentTarget.setPointerCapture?.(e.pointerId);
+      document.body.style.userSelect = 'none';
+      document.body.style.cursor = RESIZE_CURSORS[direction] ?? 'nwse-resize';
       interactionRef.current = {
         type: 'resize',
         direction,

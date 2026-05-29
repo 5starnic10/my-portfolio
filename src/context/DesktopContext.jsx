@@ -96,7 +96,14 @@ export const DesktopProvider = ({ children }) => {
 
   const openFileWindow = useCallback((item) => {
     if (item.type !== 'file' || !item.data) return;
-    const kind = item.fileType === 'Project file' ? 'project' : 'experience';
+    const kind =
+      item.fileType === 'Project file'
+        ? 'project'
+        : item.fileType === 'Travel photo'
+          ? 'travel-photo'
+          : item.fileType === 'Hobby file'
+            ? 'hobby'
+            : 'experience';
     setFileWindow({
       open: true,
       title: item.name,

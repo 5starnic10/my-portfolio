@@ -4,7 +4,12 @@ const WindowChrome = ({ title, onTitlePointerDown, onMinimize, onMaximize, onClo
   <>
     <div
       className="os-window__titlebar"
-      onPointerDown={onTitlePointerDown}
+      onPointerDown={(e) => {
+        if (e.button !== 0) return;
+        if (e.target.closest('button')) return;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        onTitlePointerDown?.(e);
+      }}
       onDoubleClick={onMaximize}
     >
       <div className="os-window__title-group">
@@ -12,13 +17,31 @@ const WindowChrome = ({ title, onTitlePointerDown, onMinimize, onMaximize, onClo
         <span className="os-window__title">{title}</span>
       </div>
       <div className="os-window__controls">
-        <button type="button" className="os-window__control" onClick={onMinimize} aria-label="Minimize">
+        <button
+          type="button"
+          className="os-window__control"
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={onMinimize}
+          aria-label="Minimize"
+        >
           −
         </button>
-        <button type="button" className="os-window__control" onClick={onMaximize} aria-label="Maximize">
+        <button
+          type="button"
+          className="os-window__control"
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={onMaximize}
+          aria-label="Maximize"
+        >
           {maximized ? '❐' : '□'}
         </button>
-        <button type="button" className="os-window__control os-window__control--close" onClick={onClose} aria-label="Close">
+        <button
+          type="button"
+          className="os-window__control os-window__control--close"
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={onClose}
+          aria-label="Close"
+        >
           ×
         </button>
       </div>

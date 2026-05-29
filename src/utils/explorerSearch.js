@@ -22,6 +22,9 @@ export const getItemSearchText = (item) => {
   pushStrings(parts, item.name);
   pushStrings(parts, item.fileType);
   pushStrings(parts, item.date);
+  pushStrings(parts, item.preview?.title);
+  pushStrings(parts, item.preview?.intro);
+  pushStrings(parts, item.preview?.hint);
 
   const d = item.data;
   if (!d) return parts;
@@ -31,10 +34,12 @@ export const getItemSearchText = (item) => {
   pushStrings(parts, d.location);
   pushStrings(parts, d.tag);
   pushStrings(parts, d.summary);
+  pushStrings(parts, d.blurb);
   pushStrings(parts, d.description);
   pushStrings(parts, d.technologies);
   pushStrings(parts, d.skills);
   pushStrings(parts, d.bullets);
+  pushStrings(parts, d.highlights);
   pushStrings(parts, d.kind);
 
   if (d.roles) {
@@ -81,7 +86,7 @@ export const getPathLabel = (tree, pathIds) => {
   for (const id of pathIds) {
     const child = node.children?.find((c) => c.id === id);
     if (!child) break;
-    labels.push(child.name.replace(/\.(project|exp|role)$/, ''));
+    labels.push(child.name.replace(/\.(project|exp|role|hobby)$/, ''));
     node = child;
   }
   return labels.join(' › ');

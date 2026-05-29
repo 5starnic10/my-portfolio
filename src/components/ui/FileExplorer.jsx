@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { FaArrowLeft, FaChevronRight, FaFileAlt } from 'react-icons/fa';
+import { useCallback, useMemo, useState } from 'react';
+import { FaArrowLeft, FaChevronDown, FaChevronRight, FaFileAlt } from 'react-icons/fa';
 import FolderIcon from './FolderIcon';
 import { useExplorerSearch } from '../../context/ExplorerSearchContext';
 import { getPathLabel, searchFileTree } from '../../utils/explorerSearch';
@@ -29,12 +29,22 @@ const FileExplorer = ({ rootLabel, tree, renderPreview, onGoToDesktop, onOpenFil
   const { query, hasQuery } = useExplorerSearch();
   const [path, setPath] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
+  const [expandedGroups, setExpandedGroups] = useState(() => new Set());
 
   const folder = useMemo(() => folderAt(tree, path), [tree, path]);
   const items = folder.children ?? [];
   const selected = useMemo(() => (selectedId ? findNodeById(tree, selectedId) : null), [tree, selectedId]);
 
   const searchResults = useMemo(() => (hasQuery ? searchFileTree(tree, query) : []), [tree, query, hasQuery]);
+
+  const toggleGroup = useCallback((groupId) => {
+    setExpandedGroups((prev) => {
+      const next = new Set(prev);
+      if (next.has(groupId)) next.delete(groupId);
+      else next.add(groupId);
+      return next;
+    });
+  }, []);
 
   const crumbs = useMemo(() => {
     const list = [{ label: rootLabel, index: 0 }];
@@ -48,6 +58,28 @@ const FileExplorer = ({ rootLabel, tree, renderPreview, onGoToDesktop, onOpenFil
     });
     return list;
   }, [tree, path, rootLabel]);
+
+  const listRows = useMemo(() => {
+    const rows = [];
+    for (const item of items) {
+      rows.push({ item, depth: 0, parentPath: path });
+      if (item.collapsible && item.children?.length && expandedGroups.has(item.id)) {
+        const groupPath = [...path, item.id];
+        for (const child of item.children) {
+          rows.push({ item: child, depth: 1, parentPath: groupPath });
+        }
+      }
+    }
+    return rows;
+  }, [items, expandedGroups, path]);
+
+  const sidebarEntries = useMemo(() => {
+    if (hasQuery) return [];
+    if (path.length > 0) {
+      return (folder.children ?? []).map((item) => ({ item, depth: 0, parentPath: path }));
+    }
+    return listRows;
+  }, [hasQuery, path, folder, listRows]);
 
   const goBack = () => {
     if (path.length === 0) {
@@ -66,18 +98,36 @@ const FileExplorer = ({ rootLabel, tree, renderPreview, onGoToDesktop, onOpenFil
   };
 
   const selectItem = (item, parentPath = path) => {
+    if (item.collapsible && item.type === 'folder') {
+      toggleGroup(item.id);
+      setPath(parentPath);
+      setSelectedId(item.id);
+      return;
+    }
+    if (item.type === 'folder' && item.preview) {
+      setPath(parentPath);
+      setSelectedId(item.id);
+      return;
+    }
     if (item.type === 'folder') {
       setPath(folderPathFor(item, parentPath));
       setSelectedId(null);
-    } else {
-      setPath(parentPath);
-      setSelectedId(item.id);
+      return;
     }
+    setPath(parentPath);
+    setSelectedId(item.id);
   };
 
   const activateItem = (item, parentPath = path) => {
+    if (item.collapsible && item.type === 'folder') {
+      setExpandedGroups((prev) => new Set(prev).add(item.id));
+      setPath(parentPath);
+      setSelectedId(item.id);
+      return;
+    }
     if (item.type === 'folder') {
-      selectItem(item, parentPath);
+      setPath(folderPathFor(item, parentPath));
+      setSelectedId(null);
       return;
     }
     selectItem(item, parentPath);
@@ -85,32 +135,85 @@ const FileExplorer = ({ rootLabel, tree, renderPreview, onGoToDesktop, onOpenFil
   };
 
   const openSearchResult = ({ item, pathIds }) => {
+    if (pathIds.includes('travel')) {
+      setExpandedGroups((prev) => new Set(prev).add('travel'));
+    }
     selectItem(item, pathIds);
   };
 
-  const visibleSidebarFolders = useMemo(() => {
-    const folders = tree.children?.filter((c) => c.type === 'folder') ?? [];
-    if (!hasQuery) return folders;
-    return folders.filter((sub) => searchFileTree(sub, query).length > 0 || sub.name.toLowerCase().includes(query.trim().toLowerCase()));
-  }, [tree, query, hasQuery]);
+  const isRowSelected = (item) =>
+    selectedId === item.id || (item.type === 'folder' && !item.preview && !item.collapsible && path[path.length - 1] === item.id);
 
-  const nestedSidebarFolders = useMemo(() => {
-    if (path.length === 0) return [];
-    const parent = folderAt(tree, path.slice(0, -1));
-    const currentId = path[path.length - 1];
-    const current = parent.children?.find((c) => c.id === currentId);
-    if (current?.type !== 'folder') return [];
-    return current.children?.filter((c) => c.type === 'folder') ?? [];
-  }, [tree, path]);
+  const renderSidebarItem = (item, depth = 0, rowPath = path) => {
+    const isCollapsible = item.collapsible && item.type === 'folder';
+    const isExpanded = isCollapsible && expandedGroups.has(item.id);
+    const depthClass =
+      depth >= 2
+        ? 'file-explorer__tree-item--nested file-explorer__tree-item--deep file-explorer__tree-item--deeper'
+        : depth === 1
+          ? 'file-explorer__tree-item--nested file-explorer__tree-item--deep'
+          : 'file-explorer__tree-item--nested';
 
-  const sidebarNestedFolders = useMemo(() => {
-    if (path.length === 1) {
-      const parentFolder = findNodeById(tree, path[0]);
-      return parentFolder?.children?.filter((c) => c.type === 'folder') ?? [];
-    }
-    if (path.length >= 2) return nestedSidebarFolders;
-    return [];
-  }, [tree, path, nestedSidebarFolders]);
+    return (
+      <button
+        key={item.id}
+        type="button"
+        className={`file-explorer__tree-item ${depthClass} ${isRowSelected(item) ? 'file-explorer__tree-item--active' : ''}`}
+        onClick={() => selectItem(item, rowPath)}
+        onDoubleClick={() => activateItem(item, rowPath)}
+      >
+        {isCollapsible ? (
+          <span className="file-explorer__tree-chevron" aria-hidden>
+            {isExpanded ? <FaChevronDown /> : <FaChevronRight />}
+          </span>
+        ) : (
+          <span className="file-explorer__tree-chevron file-explorer__tree-chevron--spacer" aria-hidden />
+        )}
+        {item.type === 'folder' ? (
+          <FolderIcon className="file-explorer__folder-icon" />
+        ) : (
+          <FaFileAlt className="file-explorer__tree-file-icon" />
+        )}
+        <span className="file-explorer__tree-label" title={item.name}>
+          {item.name.replace(/\.(hobby|photo)$/i, '')}
+        </span>
+      </button>
+    );
+  };
+
+  const renderListRow = (item, depth = 0, rowPath = path) => {
+    const isCollapsible = item.collapsible && item.type === 'folder';
+    const isExpanded = isCollapsible && expandedGroups.has(item.id);
+
+    return (
+      <li key={item.id}>
+        <button
+          type="button"
+          className={`file-explorer__row ${depth > 0 ? 'file-explorer__row--nested' : ''} ${isRowSelected(item) ? 'file-explorer__row--selected' : ''}`}
+          onClick={() => selectItem(item, rowPath)}
+          onDoubleClick={() => activateItem(item, rowPath)}
+        >
+          <span className="file-explorer__row-name">
+            {isCollapsible ? (
+              <span className="file-explorer__expand" aria-hidden>
+                {isExpanded ? <FaChevronDown /> : <FaChevronRight />}
+              </span>
+            ) : (
+              <span className="file-explorer__expand file-explorer__expand--spacer" aria-hidden />
+            )}
+            {item.type === 'folder' ? (
+              <FolderIcon className="file-explorer__folder-icon" />
+            ) : (
+              <FaFileAlt className="h-4 w-4 shrink-0 text-game-blue" />
+            )}
+            <span className="file-explorer__file-label">{item.name}</span>
+          </span>
+          <span className="file-explorer__col--type">{item.type === 'folder' ? 'Folder' : item.fileType ?? 'File'}</span>
+          <span className="file-explorer__col--date">{item.date ?? '-'}</span>
+        </button>
+      </li>
+    );
+  };
 
   return (
     <div className="file-explorer">
@@ -158,42 +261,27 @@ const FileExplorer = ({ rootLabel, tree, renderPreview, onGoToDesktop, onOpenFil
 
       <div className="file-explorer__body">
         <aside className="file-explorer__sidebar">
-          <p className="file-explorer__sidebar-title">Folders</p>
-          <button type="button" className="file-explorer__tree-item" onClick={() => { setPath([]); setSelectedId(null); }}>
+          <p className="file-explorer__sidebar-title">Browse</p>
+          <button
+            type="button"
+            className={`file-explorer__tree-item ${path.length === 0 && !selectedId ? 'file-explorer__tree-item--active' : ''}`}
+            onClick={() => {
+              setPath([]);
+              setSelectedId(null);
+            }}
+          >
+            <span className="file-explorer__tree-chevron file-explorer__tree-chevron--spacer" aria-hidden />
             <FolderIcon className="file-explorer__folder-icon" />
             <span className="file-explorer__tree-label">{rootLabel}</span>
           </button>
-          {visibleSidebarFolders.map((sub) => (
-            <button
-              key={sub.id}
-              type="button"
-              className={`file-explorer__tree-item file-explorer__tree-item--nested ${path[0] === sub.id ? 'file-explorer__tree-item--active' : ''}`}
-              onClick={() => selectItem(sub, [])}
-            >
-              <FolderIcon className="file-explorer__folder-icon" />
-              <span className="file-explorer__tree-label">{sub.name}</span>
-            </button>
-          ))}
-          {sidebarNestedFolders.map((sub) => (
-            <button
-              key={sub.id}
-              type="button"
-              className={`file-explorer__tree-item file-explorer__tree-item--nested file-explorer__tree-item--deep ${path[1] === sub.id ? 'file-explorer__tree-item--active' : ''}`}
-              onClick={() => selectItem(sub, [path[0]])}
-            >
-              <FolderIcon className="file-explorer__folder-icon" />
-              <span className="file-explorer__tree-label">{sub.name}</span>
-            </button>
-          ))}
+          {sidebarEntries.map(({ item, depth, parentPath }) => renderSidebarItem(item, depth, parentPath))}
         </aside>
 
         <div className="file-explorer__main">
           <div className="file-explorer__list-header">
-            <span>Name</span>
+            <span className="file-explorer__col--name">Name</span>
             <span className="file-explorer__col--type">Type</span>
-            <span className={`file-explorer__col--date ${hasQuery ? '' : 'hidden sm:inline'}`}>
-              {hasQuery ? 'Location' : 'Date'}
-            </span>
+            <span className="file-explorer__col--date">{hasQuery ? 'Location' : 'Date'}</span>
           </div>
           {hasQuery ? (
             searchResults.length === 0 ? (
@@ -204,20 +292,23 @@ const FileExplorer = ({ rootLabel, tree, renderPreview, onGoToDesktop, onOpenFil
                   <li key={`${item.id}-${pathIds.join('/')}`}>
                     <button
                       type="button"
-                      className={`file-explorer__row ${selectedId === item.id ? 'file-explorer__row--selected' : ''}`}
+                      className={`file-explorer__row ${isRowSelected(item) ? 'file-explorer__row--selected' : ''}`}
                       onClick={() => openSearchResult({ item, pathIds })}
                       onDoubleClick={() => activateItem(item, pathIds)}
                     >
                       <span className="file-explorer__row-name">
-                        {item.type === 'folder' ? <FolderIcon className="file-explorer__folder-icon" /> : <FaFileAlt className="h-4 w-4 shrink-0 text-game-blue" />}
-                        {item.name}
+                        <span className="file-explorer__expand file-explorer__expand--spacer" aria-hidden />
+                        {item.type === 'folder' ? (
+                          <FolderIcon className="file-explorer__folder-icon" />
+                        ) : (
+                          <FaFileAlt className="h-4 w-4 shrink-0 text-game-blue" />
+                        )}
+                        <span className="file-explorer__file-label">{item.name}</span>
                       </span>
                       <span className="file-explorer__col--type">
                         {item.type === 'folder' ? 'Folder' : item.fileType ?? 'File'}
                       </span>
-                      <span className="file-explorer__col--date hidden sm:inline text-game-ink/60">
-                        {getPathLabel(tree, pathIds)}
-                      </span>
+                      <span className="file-explorer__col--date text-game-ink/60">{getPathLabel(tree, pathIds)}</span>
                     </button>
                   </li>
                 ))}
@@ -225,25 +316,7 @@ const FileExplorer = ({ rootLabel, tree, renderPreview, onGoToDesktop, onOpenFil
             )
           ) : (
             <ul className="file-explorer__list">
-              {items.map((item) => (
-                <li key={item.id}>
-                  <button
-                    type="button"
-                    className={`file-explorer__row ${selectedId === item.id ? 'file-explorer__row--selected' : ''}`}
-                    onClick={() => selectItem(item)}
-                    onDoubleClick={() => activateItem(item)}
-                  >
-                    <span className="file-explorer__row-name">
-                      {item.type === 'folder' ? <FolderIcon className="file-explorer__folder-icon" /> : <FaFileAlt className="h-4 w-4 shrink-0 text-game-blue" />}
-                      {item.name}
-                    </span>
-                    <span className="file-explorer__col--type">
-                      {item.type === 'folder' ? 'Folder' : item.fileType ?? 'File'}
-                    </span>
-                    <span className="file-explorer__col--date hidden sm:inline">{item.date ?? '-'}</span>
-                  </button>
-                </li>
-              ))}
+              {listRows.map(({ item, depth, parentPath }) => renderListRow(item, depth, parentPath))}
             </ul>
           )}
         </div>
@@ -251,11 +324,13 @@ const FileExplorer = ({ rootLabel, tree, renderPreview, onGoToDesktop, onOpenFil
         <div className="file-explorer__preview">
           <p className="file-explorer__preview-label">Preview</p>
           <div className="file-explorer__preview-content">
-            {selected?.type === 'file' && selected.data ? (
+            {selected?.preview ? (
+              renderPreview(selected.preview)
+            ) : selected?.type === 'file' && selected.data ? (
               renderPreview(selected.data)
             ) : (
               <p className="file-explorer__preview-empty">
-                {hasQuery ? 'Select a search result to preview.' : 'Select a file to preview.'}
+                {hasQuery ? 'Select a search result to preview.' : 'Select a file or folder to preview.'}
               </p>
             )}
           </div>

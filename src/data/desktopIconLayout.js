@@ -1,6 +1,6 @@
 import { DESKTOP_TOPICS } from './desktopTopics';
 
-export const ICON_POSITIONS_KEY = 'portfolio-desktop-icon-positions-v3';
+export const ICON_POSITIONS_KEY = 'portfolio-desktop-icon-positions-v4';
 
 const ICON_W = 88;
 const ICON_H = 100;
@@ -10,13 +10,14 @@ export const defaultIconPositions = (bounds) => {
   const xLeft = 16;
   const yStart = 20;
   const gap = 112;
-  const y3 = yStart + gap * 2;
+  const y4 = yStart + gap * 3;
 
   return {
     about: { x: xLeft, y: yStart },
     projects: { x: xLeft, y: yStart + gap },
-    experience: { x: xLeft, y: y3 },
-    contact: { x: xLeft + gap, y: y3 },
+    experience: { x: xLeft, y: yStart + gap * 2 },
+    hobbies: { x: xLeft, y: y4 },
+    contact: { x: xLeft + gap, y: y4 },
   };
 };
 
