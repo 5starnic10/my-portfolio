@@ -82,6 +82,9 @@ const Taskbar = () => {
         </nav>
       </div>
       <div className="taskbar__tray">
+        <NavLink to="/quick" className="taskbar__quick">
+          Quick view
+        </NavLink>
         <a href="mailto:nicole22tan22@gmail.com" className="taskbar__tray-icon hidden md:inline" aria-label="Email">
           <FaEnvelope />
         </a>

@@ -4,16 +4,8 @@ import { useExplorerSearch } from '../../context/ExplorerSearchContext';
 import SearchEmpty from '../ui/SearchEmpty';
 import { matchesSearch } from '../../utils/explorerSearch';
 import { projects } from '../../data/projectsData';
+import { SKILL_GROUPS } from '../../data/skillsData';
 
-const SKILL_GROUPS = [
-  { label: 'Languages', items: ['Java', 'Python', 'TypeScript', 'JavaScript', 'SQL', 'C', 'Bash', 'Swift'] },
-  { label: 'Frameworks', items: ['Spring Boot', 'React', 'Angular', 'React Native', 'Node.js', 'REST APIs', 'JWT'] },
-  {
-    label: 'Testing & DevOps',
-    items: ['JUnit', 'Jest', 'React Testing Library', 'GitHub Actions', 'Jenkins', 'Docker', 'Ansible', 'Git', 'MySQL', 'Linux'],
-  },
-  { label: 'Design', items: ['Figma', 'Illustrator', 'Photoshop'] },
-];
 
 const USED_IN_PROJECTS = new Set(projects.flatMap((p) => p.technologies));
 

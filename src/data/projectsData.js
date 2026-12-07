@@ -4,13 +4,15 @@ export const projects = [
     title: 'CoffeeMaker CI/CD Pipeline',
     context: 'DevOps course project · Team of 3',
     description:
-      'A release pipeline for the CoffeeMaker app: every pull request is linted and tested, and merges ship to a staging server with blue/green Docker deploys.',
+      'A release pipeline for the CoffeeMaker API: every pull request is linted and tested, releases are tagged automatically, and production uses blue/green Docker deploys. I owned the staging environment.',
     bullets: [
       'Wrote the Ansible playbook that provisions the staging server end to end (Node.js, npm ci from the lockfile, PM2 restart on crash and reboot), so the environment rebuilds identically every time.',
-      'Kept credentials out of the repo by injecting the API key from GitHub Secrets at deploy time; the pipeline lints and tests every PR (ESLint, Jest, ansible-lint) and ships blue/green Docker deploys.',
+      'Kept credentials out of the repo by injecting the API key from GitHub Secrets at deploy time, with no_log so it never shows up in Ansible output.',
+      'Teammates built the PR checks (ESLint, Jest, ansible-lint), the release trigger, and the blue/green Docker deploy.',
     ],
     technologies: ['Ansible', 'GitHub Actions', 'Docker', 'Node.js'],
     date: 'Dec 2026',
+    caseStudy: '/case-study/coffeemaker-cicd',
   },
   {
     id: 'wolfcafe',

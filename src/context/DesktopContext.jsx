@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { DESKTOP_TOPICS } from '../data/desktopTopics';
 
 const DesktopContext = createContext(null);
 
@@ -10,7 +11,7 @@ export const DesktopProvider = ({ children }) => {
   // Deep links (e.g. /projects) open straight into the explorer; the welcome
   // note stays available behind it.
   const [initialPath] = useState(pathname);
-  const startsInFolder = initialPath !== '/' && initialPath !== '/welcome';
+  const startsInFolder = DESKTOP_TOPICS.some((t) => t.path === initialPath);
 
   const [intro, setIntro] = useState({
     visible: true,

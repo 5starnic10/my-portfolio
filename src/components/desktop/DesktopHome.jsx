@@ -1,4 +1,5 @@
 import { FaLinkedin, FaEnvelope, FaDownload, FaGithub, FaFolderOpen, FaUser } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 import { useDesktop } from '../../context/DesktopContext';
 import { useExplorerSearch } from '../../context/ExplorerSearchContext';
 import SearchEmpty from '../ui/SearchEmpty';
@@ -56,6 +57,9 @@ const DesktopHome = () => {
             <button type="button" className="intro-welcome__secondary" onClick={() => openPath('/about')}>
               <FaUser aria-hidden /> About me
             </button>
+            <Link to="/quick" className="intro-welcome__secondary">
+              Skimming? Quick view
+            </Link>
           </div>
           <div className="intro-welcome__links">
             <a href="mailto:nicole22tan22@gmail.com" className="intro-welcome__link">

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { FaGithub, FaFigma } from 'react-icons/fa';
 
 const ProjectFilePreview = ({ project }) => (
@@ -5,6 +6,13 @@ const ProjectFilePreview = ({ project }) => (
     {project.image && <img src={project.image} alt={project.title} className="explorer-preview-card__image" />}
     <h3 className="explorer-preview-card__title">{project.title}</h3>
     {project.context && <p className="project-preview__context">{project.context} · {project.date}</p>}
+    {project.caseStudy && (
+      <p className="mb-3">
+        <Link to={project.caseStudy} className="project-preview__link project-preview__link--primary">
+          Read the case study →
+        </Link>
+      </p>
+    )}
     <p className="explorer-preview-card__text">{project.description}</p>
     {project.bullets?.length > 0 && (
       <ul className="project-preview__bullets">
