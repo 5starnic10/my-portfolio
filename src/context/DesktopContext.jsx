@@ -7,14 +7,19 @@ export const DesktopProvider = ({ children }) => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
+  // Deep links (e.g. /projects) open straight into the explorer; the welcome
+  // note stays available behind it.
+  const [initialPath] = useState(pathname);
+  const startsInFolder = initialPath !== '/' && initialPath !== '/welcome';
+
   const [intro, setIntro] = useState({
     visible: true,
-    minimized: false,
+    minimized: startsInFolder,
     maximized: false,
   });
 
   const [explorer, setExplorer] = useState({
-    minimized: true,
+    minimized: !startsInFolder,
     maximized: false,
   });
 
@@ -26,11 +31,17 @@ export const DesktopProvider = ({ children }) => {
     payload: null,
   });
 
-  const [focusedWindow, setFocusedWindow] = useState('intro');
+  // Stacking order, last entry is on top.
+  const [windowOrder, setWindowOrder] = useState(() => (startsInFolder ? ['intro', 'file', 'explorer'] : ['explorer', 'file', 'intro']));
+  const focusedWindow = windowOrder[windowOrder.length - 1];
 
-  const focusWindow = useCallback((id) => {
-    setFocusedWindow(id);
+  const setFocusedWindow = useCallback((id) => {
+    setWindowOrder((prev) => (prev[prev.length - 1] === id ? prev : [...prev.filter((w) => w !== id), id]));
   }, []);
+
+  const focusWindow = setFocusedWindow;
+
+  const zIndexFor = useCallback((id) => windowOrder.indexOf(id) + 1, [windowOrder]);
 
   useEffect(() => {
     if (pathname === '/welcome') {
@@ -43,8 +54,8 @@ export const DesktopProvider = ({ children }) => {
   const closeIntro = useCallback(() => {
     setIntro({ visible: false, minimized: false, maximized: false });
     setExplorer((p) => ({ ...p, minimized: false }));
-    navigate('/');
-  }, [navigate]);
+    setFocusedWindow('explorer');
+  }, [setFocusedWindow]);
 
   const showIntro = useCallback(() => {
     setIntro({ visible: true, minimized: false, maximized: false });
@@ -62,7 +73,7 @@ export const DesktopProvider = ({ children }) => {
       },
       close: closeIntro,
     }),
-    [closeIntro],
+    [closeIntro, setFocusedWindow],
   );
 
   const explorerActions = useMemo(
@@ -78,7 +89,7 @@ export const DesktopProvider = ({ children }) => {
         navigate('/');
       },
     }),
-    [navigate],
+    [navigate, setFocusedWindow],
   );
 
   const openPath = useCallback(
@@ -87,7 +98,7 @@ export const DesktopProvider = ({ children }) => {
       setFocusedWindow('explorer');
       navigate(path);
     },
-    [navigate],
+    [navigate, setFocusedWindow],
   );
 
   const closeFileWindow = useCallback(() => {
@@ -112,7 +123,7 @@ export const DesktopProvider = ({ children }) => {
       payload: { kind, data: item.data },
     });
     setFocusedWindow('file');
-  }, []);
+  }, [setFocusedWindow]);
 
   const fileWindowActions = useMemo(
     () => ({
@@ -124,7 +135,7 @@ export const DesktopProvider = ({ children }) => {
       },
       close: closeFileWindow,
     }),
-    [closeFileWindow],
+    [closeFileWindow, setFocusedWindow],
   );
 
   const isImmersive =
@@ -146,6 +157,7 @@ export const DesktopProvider = ({ children }) => {
       openPath,
       focusedWindow,
       focusWindow,
+      zIndexFor,
       isImmersive,
       isDesktop: pathname === '/',
       pathname,
@@ -163,6 +175,7 @@ export const DesktopProvider = ({ children }) => {
       openPath,
       focusedWindow,
       focusWindow,
+      zIndexFor,
       isImmersive,
       pathname,
     ],

@@ -4,47 +4,28 @@ export const EXPLORER_MIN_WIDTH = 360;
 export const EXPLORER_MIN_HEIGHT = 280;
 
 /** Normal restored window size (not the resize minimum). */
-export const EXPLORER_STANDARD_WIDTH = 920;
-export const EXPLORER_STANDARD_HEIGHT = 620;
+export const EXPLORER_STANDARD_WIDTH = 1080;
+export const EXPLORER_STANDARD_HEIGHT = 700;
 
 const isUndersized = (geometry) =>
   geometry.width < EXPLORER_MIN_WIDTH + 40 || geometry.height < EXPLORER_MIN_HEIGHT + 40;
 
 export const defaultExplorerGeometry = (bounds) => {
-  const margin = 12;
-  const width = Math.min(EXPLORER_STANDARD_WIDTH, Math.max(EXPLORER_MIN_WIDTH, bounds.width - margin * 2));
+  const margin = 16;
+  const iconGutter = 128;
+  const width = Math.min(EXPLORER_STANDARD_WIDTH, Math.max(EXPLORER_MIN_WIDTH, bounds.width - iconGutter - margin * 2));
   const height = Math.min(EXPLORER_STANDARD_HEIGHT, Math.max(EXPLORER_MIN_HEIGHT, bounds.height - margin * 2));
+  const centeredX = iconGutter + (bounds.width - iconGutter - width) / 2;
 
   return {
-    x: Math.max(margin, bounds.width - width - margin),
-    y: margin,
+    x: Math.max(margin, Math.min(centeredX, bounds.width - width - margin)),
+    y: Math.max(margin, (bounds.height - height) / 2),
     width,
     height,
   };
 };
 
-export const loadExplorerGeometry = (bounds) => {
-  try {
-    const raw = localStorage.getItem(EXPLORER_WINDOW_KEY);
-    if (!raw) return defaultExplorerGeometry(bounds);
-    const saved = JSON.parse(raw);
-    if (
-      saved?.width >= EXPLORER_MIN_WIDTH &&
-      saved?.height >= EXPLORER_MIN_HEIGHT &&
-      !isUndersized(saved)
-    ) {
-      return saved;
-    }
-  } catch {
-    /* ignore */
-  }
-  return defaultExplorerGeometry(bounds);
-};
+export const loadExplorerGeometry = (bounds) => defaultExplorerGeometry(bounds);
 
-export const saveExplorerGeometry = (geometry) => {
-  try {
-    localStorage.setItem(EXPLORER_WINDOW_KEY, JSON.stringify(geometry));
-  } catch {
-    /* ignore */
-  }
-};
+// Geometry is intentionally not persisted: every visit starts with a clean, centered layout.
+export const saveExplorerGeometry = () => {};

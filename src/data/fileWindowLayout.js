@@ -100,25 +100,6 @@ export const geometryFromMeasuredContent = (bounds, contentWidth, contentHeight)
   return centerGeometry(bounds, width, height);
 };
 
-export const loadFileWindowGeometry = (bounds, payload) => {
-  try {
-    const raw = localStorage.getItem(FILE_WINDOW_KEY);
-    if (raw) {
-      const saved = JSON.parse(raw);
-      if (saved?.width >= FILE_MIN_WIDTH && saved?.height >= FILE_MIN_HEIGHT) {
-        return saved;
-      }
-    }
-  } catch {
-    /* ignore */
-  }
-  return geometryForFilePayload(bounds, payload);
-};
+export const loadFileWindowGeometry = (bounds, payload) => geometryForFilePayload(bounds, payload);
 
-export const saveFileWindowGeometry = (geometry) => {
-  try {
-    localStorage.setItem(FILE_WINDOW_KEY, JSON.stringify(geometry));
-  } catch {
-    /* ignore */
-  }
-};
+export const saveFileWindowGeometry = () => {};

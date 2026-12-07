@@ -214,12 +214,16 @@ export const experienceExplorerTree = {
       id: 'professional',
       name: 'Professional',
       type: 'folder',
+      collapsible: true,
+      defaultExpanded: true,
       children: professional.map(toExpFile),
     },
     {
       id: 'leadership',
       name: 'Leadership',
       type: 'folder',
+      collapsible: true,
+      defaultExpanded: true,
       children: [
         {
           id: 'wics',

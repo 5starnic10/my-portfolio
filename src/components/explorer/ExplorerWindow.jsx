@@ -12,7 +12,7 @@ import { useWindowFrame } from '../../hooks/useWindowFrame';
 import PortfolioExplorer from './PortfolioExplorer';
 
 const ExplorerWindow = ({ boundsRef }) => {
-  const { explorer, explorerActions, pathname, focusedWindow, focusWindow } = useDesktop();
+  const { explorer, explorerActions, pathname, zIndexFor, focusWindow } = useDesktop();
 
   const title = useMemo(() => {
     const topic = getTopicByPath(pathname);
@@ -39,7 +39,7 @@ const ExplorerWindow = ({ boundsRef }) => {
 
   if (explorer.minimized) return null;
 
-  const zIndex = focusedWindow === 'explorer' ? 2 : 1;
+  const zIndex = zIndexFor('explorer');
 
   return (
     frame.ready && (

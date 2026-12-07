@@ -1,11 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { FaArrowLeft, FaChevronRight, FaDesktop, FaFolder, FaSearch, FaUser, FaBriefcase, FaPalette, FaEnvelope } from 'react-icons/fa';
-import FolderIcon from '../ui/FolderIcon';
 import { ExplorerSearchProvider } from '../../context/ExplorerSearchContext';
 import { useDesktop } from '../../context/DesktopContext';
-import { DESKTOP_TOPICS, getTopicByPath } from '../../data/desktopTopics';
-import { matchesSearch } from '../../utils/explorerSearch';
+import { getTopicByPath } from '../../data/desktopTopics';
 import DesktopFolderList from './DesktopFolderList';
 import About from '../sections/About';
 import Projects from '../sections/Projects';
@@ -41,8 +39,6 @@ const PortfolioExplorer = () => {
 
   const topic = getTopicByPath(pathname);
   const Content = CONTENT[pathname];
-
-  const filterNav = (label) => matchesSearch(searchQuery, label);
 
   const breadcrumbs = useMemo(() => {
     const crumbs = [{ label: 'Desktop', path: '/' }];
@@ -82,19 +78,13 @@ const PortfolioExplorer = () => {
             <FaSearch className="win-explorer__search-icon" />
           </div>
         </div>
-        <div className="win-explorer__ribbon">
-          <span className="win-explorer__ribbon-pill">Organize</span>
-          <span className="win-explorer__ribbon-pill win-explorer__ribbon-pill--muted">New</span>
-          <span className="win-explorer__ribbon-pill">Open</span>
-          <span className="win-explorer__ribbon-pill">Select</span>
-        </div>
       </div>
 
       <ExplorerSearchProvider query={searchQuery}>
         <div className="win-explorer__body">
           <aside className="win-explorer__sidebar">
-            <p className="win-explorer__sidebar-label">Quick access</p>
-            {SIDEBAR.filter(({ label }) => filterNav(label)).map(({ path, label, icon: Icon }) => (
+            <p className="win-explorer__sidebar-label">Folders</p>
+            {SIDEBAR.map(({ path, label, icon: Icon }) => (
               <button
                 key={path}
                 type="button"
@@ -105,21 +95,21 @@ const PortfolioExplorer = () => {
                 <span className="win-explorer__sidebar-text">{label}</span>
               </button>
             ))}
-            <p className="win-explorer__sidebar-label mt-3">Folders</p>
-            {DESKTOP_TOPICS.filter((t) => filterNav(t.label)).map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                className={`win-explorer__sidebar-link win-explorer__sidebar-link--nested ${pathname === t.path ? 'win-explorer__sidebar-link--active' : ''}`}
-                onClick={() => openPath(t.path)}
-              >
-                <FolderIcon className="win-explorer__folder-icon" />
-                <span className="win-explorer__sidebar-text">{t.label}</span>
-              </button>
-            ))}
           </aside>
 
           <main className="win-explorer__main">
+            <nav className="win-explorer__tabs" aria-label="Folders">
+              {SIDEBAR.map(({ path, label }) => (
+                <button
+                  key={path}
+                  type="button"
+                  className={`win-explorer__tab ${pathname === path ? 'win-explorer__tab--active' : ''}`}
+                  onClick={() => openPath(path)}
+                >
+                  {label}
+                </button>
+              ))}
+            </nav>
             {isDesktop ? (
               <div className="win-explorer__folder-content win-explorer__folder-content--fill">
                 <DesktopFolderList />

@@ -65,16 +65,16 @@ const DraggableDesktopIcon = ({
     if (suppressClick.current) {
       e.preventDefault();
       suppressClick.current = false;
+      return;
     }
-  };
-
-  const handleDoubleClick = (e) => {
-    e.preventDefault();
     onOpen();
   };
 
   const handleKeyDown = (e) => {
-    if (e.key === 'Enter') onOpen();
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onOpen();
+    }
   };
 
   return (
@@ -87,9 +87,9 @@ const DraggableDesktopIcon = ({
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
       onClick={handleClick}
-      onDoubleClick={handleDoubleClick}
       onKeyDown={handleKeyDown}
-      aria-label={`${label} folder`}
+      aria-label={`Open ${label} folder`}
+      title={`Open ${label}`}
       aria-pressed={selected}
     >
       <span className="desktop-icon__graphic">

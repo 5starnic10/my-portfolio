@@ -4,6 +4,8 @@ const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
 const BOUNDS_READY_WIDTH = 520;
 const BOUNDS_READY_HEIGHT = 380;
+/** Below this stage width windows become full-screen sheets (phones / small tablets). */
+export const COMPACT_WIDTH = 720;
 
 const RESIZE_CURSORS = {
   n: 'ns-resize',
@@ -26,6 +28,7 @@ export const useWindowFrame = ({
   saveGeometry,
 }) => {
   const [geometry, setGeometry] = useState(null);
+  const [compact, setCompact] = useState(() => window.innerWidth < COMPACT_WIDTH);
   const restoreRef = useRef(null);
   const interactionRef = useRef(null);
 
@@ -62,6 +65,7 @@ export const useWindowFrame = ({
       if (interactionRef.current) return;
 
       const bounds = readBounds();
+      setCompact(bounds.width < COMPACT_WIDTH);
       const boundsReady = bounds.width >= BOUNDS_READY_WIDTH && bounds.height >= BOUNDS_READY_HEIGHT;
 
       setGeometry((prev) => {
@@ -94,7 +98,12 @@ export const useWindowFrame = ({
     setGeometry(clampGeometry(loadGeometry(bounds), bounds));
   }, [minimized, maximized, geometry, clampGeometry, loadGeometry, minHeight, minWidth, readBounds]);
 
-  const displayGeometry = maximized
+  const displayGeometry = compact
+    ? (() => {
+        const bounds = readBounds();
+        return { x: 0, y: 0, width: bounds.width, height: bounds.height };
+      })()
+    : maximized
     ? (() => {
         const bounds = readBounds();
         const margin = 10;
@@ -171,7 +180,7 @@ export const useWindowFrame = ({
 
   const startMove = useCallback(
     (e) => {
-      if (maximized || minimized || !geometry || e.button !== 0) return;
+      if (compact || maximized || minimized || !geometry || e.button !== 0) return;
       if (e.target.closest('button')) return;
       e.preventDefault();
       e.stopPropagation();
@@ -184,12 +193,12 @@ export const useWindowFrame = ({
         origin: { ...geometry },
       };
     },
-    [geometry, maximized, minimized],
+    [compact, geometry, maximized, minimized],
   );
 
   const startResize = useCallback(
     (direction, e) => {
-      if (maximized || minimized || !geometry || e.button !== 0) return;
+      if (compact || maximized || minimized || !geometry || e.button !== 0) return;
       e.preventDefault();
       e.stopPropagation();
       document.body.style.userSelect = 'none';
@@ -202,7 +211,7 @@ export const useWindowFrame = ({
         origin: { ...geometry },
       };
     },
-    [geometry, maximized, minimized],
+    [compact, geometry, maximized, minimized],
   );
 
   const toggleMaximize = useCallback(() => {
@@ -228,6 +237,7 @@ export const useWindowFrame = ({
   return {
     geometry: displayGeometry,
     ready: Boolean(displayGeometry),
+    compact,
     setGeometry,
     readBounds,
     clampGeometry,

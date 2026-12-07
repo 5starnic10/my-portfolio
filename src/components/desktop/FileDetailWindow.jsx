@@ -16,7 +16,7 @@ import DesktopWindow from './DesktopWindow';
 import { useWindowFrame } from '../../hooks/useWindowFrame';
 
 const FileDetailWindow = ({ boundsRef }) => {
-  const { fileWindow, fileWindowActions, focusedWindow, focusWindow } = useDesktop();
+  const { fileWindow, fileWindowActions, zIndexFor, focusWindow } = useDesktop();
   const bodyRef = useRef(null);
   const hasAutoSizedRef = useRef(false);
 
@@ -67,8 +67,7 @@ const FileDetailWindow = ({ boundsRef }) => {
   if (!fileWindow.open || fileWindow.minimized) return null;
 
   const { payload } = fileWindow;
-  const zIndex =
-    focusedWindow === 'file' ? 3 : focusedWindow === 'intro' ? 2 : focusedWindow === 'explorer' ? 2 : 1;
+  const zIndex = zIndexFor('file');
 
   return (
     frame.ready && (

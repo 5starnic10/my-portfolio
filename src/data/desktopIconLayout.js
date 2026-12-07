@@ -1,24 +1,23 @@
 import { DESKTOP_TOPICS } from './desktopTopics';
 
-export const ICON_POSITIONS_KEY = 'portfolio-desktop-icon-positions-v4';
+export const ICON_POSITIONS_KEY = 'portfolio-desktop-icon-positions-v5';
 
 const ICON_W = 88;
 const ICON_H = 100;
 
-/** Classic desktop L: column on the left, last icon steps right along the bottom. */
+/** One tidy column down the left edge; wraps into a second column on short screens. */
 export const defaultIconPositions = (bounds) => {
   const xLeft = 16;
-  const yStart = 20;
-  const gap = 112;
-  const y4 = yStart + gap * 3;
+  const yStart = 16;
+  const gap = Math.min(108, Math.max(96, ((bounds?.height ?? 600) - yStart) / DESKTOP_TOPICS.length));
+  const perColumn = Math.max(1, Math.floor(((bounds?.height ?? 600) - yStart) / gap));
 
-  return {
-    about: { x: xLeft, y: yStart },
-    projects: { x: xLeft, y: yStart + gap },
-    experience: { x: xLeft, y: yStart + gap * 2 },
-    hobbies: { x: xLeft, y: y4 },
-    contact: { x: xLeft + gap, y: y4 },
-  };
+  return Object.fromEntries(
+    DESKTOP_TOPICS.map(({ id }, i) => [
+      id,
+      { x: xLeft + Math.floor(i / perColumn) * 104, y: yStart + (i % perColumn) * gap },
+    ]),
+  );
 };
 
 export const clampIconPosition = (pos, bounds) => {

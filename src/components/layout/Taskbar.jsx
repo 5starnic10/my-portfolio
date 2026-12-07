@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { FaGithub, FaLinkedin, FaEnvelope, FaFolder, FaFileAlt } from 'react-icons/fa';
 import { useDesktop } from '../../context/DesktopContext';
@@ -6,7 +7,12 @@ import { DESKTOP_TOPICS } from '../../data/desktopTopics';
 const Taskbar = () => {
   const { showIntro, intro, introActions, explorer, explorerActions, fileWindow, fileWindowActions, focusWindow } =
     useDesktop();
-  const time = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 15000);
+    return () => clearInterval(id);
+  }, []);
+  const time = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 
   const openExplorer = () => {
     if (explorer.minimized) explorerActions.restore();
@@ -65,8 +71,10 @@ const Taskbar = () => {
             <NavLink
               key={t.id}
               to={t.path}
-              className={({ isActive }) => `taskbar__tab ${isActive ? 'taskbar__tab--active' : ''}`}
-              onClick={openExplorer}
+              className={({ isActive }) => `taskbar__tab taskbar__tab--topic ${isActive && !explorer.minimized ? 'taskbar__tab--active' : ''}`}
+              onClick={() => {
+                explorerActions.restore();
+              }}
             >
               {t.label}
             </NavLink>
@@ -83,7 +91,7 @@ const Taskbar = () => {
         <a href="https://github.com/5starnic10" className="taskbar__tray-icon hidden md:inline" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
           <FaGithub />
         </a>
-        <time className="taskbar__clock">{time}</time>
+        <time className="taskbar__clock" dateTime={now.toISOString()}>{time}</time>
       </div>
     </footer>
   );

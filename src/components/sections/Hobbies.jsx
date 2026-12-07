@@ -4,13 +4,12 @@ import { hobbiesExplorerTree } from '../../data/hobbiesData';
 import HobbyFilePreview from '../explorer/HobbyFilePreview';
 
 const Hobbies = () => {
-  const { goToDesktop, openFileWindow } = useDesktop();
+  const { openFileWindow } = useDesktop();
 
   return (
     <FileExplorer
       rootLabel="Hobbies"
       tree={hobbiesExplorerTree}
-      onGoToDesktop={goToDesktop}
       onOpenFile={openFileWindow}
       renderPreview={(d) => <HobbyFilePreview data={d} />}
     />

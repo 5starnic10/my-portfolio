@@ -3,10 +3,10 @@ import OSWindow from './OSWindow';
 import DesktopHome from './DesktopHome';
 
 const IntroPopup = ({ boundsRef }) => {
-  const { intro, introActions, focusedWindow, focusWindow } = useDesktop();
+  const { intro, introActions, zIndexFor, focusWindow } = useDesktop();
   if (!intro.visible) return null;
 
-  const zIndex = focusedWindow === 'intro' ? 2 : 1;
+  const zIndex = zIndexFor('intro');
 
   return (
     <OSWindow

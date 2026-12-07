@@ -23,6 +23,8 @@ export default {
           blue: '#b3d0ea',
           mint: '#d9ffe8',
           ink: '#2a2240',
+          plum: '#6a4c93',
+          rose: '#a8517a',
           night: '#17122b',
           panel: '#f1eff3',
         },
