@@ -1,4 +1,3 @@
-import { FaLinkedin, FaEnvelope, FaDownload, FaGithub, FaFolderOpen, FaUser } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import { useDesktop } from '../../context/DesktopContext';
 import { useExplorerSearch } from '../../context/ExplorerSearchContext';
@@ -37,9 +36,8 @@ const DesktopHome = () => {
           <figcaption className="intro-welcome__caption">hi, i&apos;m nicole</figcaption>
         </figure>
         <div className="intro-welcome__note">
-          <p className="intro-welcome__eyebrow">NC State Computer Science · Class of 2027</p>
           <h1 className="intro-welcome__title">Nicole Tan</h1>
-          <p className="intro-welcome__subtitle">Software engineer, part-time designer</p>
+          <p className="intro-welcome__subtitle">CS at NC State, graduating May 2027</p>
           <div className="intro-welcome__body">
             <p>
               This past summer I interned at Wells Fargo, building compliance tooling in Java, Spring Boot and Angular. The
@@ -50,31 +48,15 @@ const DesktopHome = () => {
               started as Figma prototypes, so the Projects folder has those too.
             </p>
           </div>
-          <div className="intro-welcome__cta">
-            <button type="button" className="intro-welcome__primary" onClick={() => openPath('/projects')}>
-              <FaFolderOpen aria-hidden /> See my projects
+          <p className="intro-welcome__links">
+            Have a look around: start with{' '}
+            <button type="button" className="intro-welcome__textlink" onClick={() => openPath('/projects')}>
+              my projects
             </button>
-            <button type="button" className="intro-welcome__secondary" onClick={() => openPath('/about')}>
-              <FaUser aria-hidden /> About me
-            </button>
-            <Link to="/quick" className="intro-welcome__secondary">
-              Skimming? Quick view
-            </Link>
-          </div>
-          <div className="intro-welcome__links">
-            <a href="mailto:nicole22tan22@gmail.com" className="intro-welcome__link">
-              <FaEnvelope /> Email
-            </a>
-            <a href="https://linkedin.com/in/nicoletan22/" className="intro-welcome__link" target="_blank" rel="noopener noreferrer">
-              <FaLinkedin /> LinkedIn
-            </a>
-            <a href="https://github.com/5starnic10" className="intro-welcome__link" target="_blank" rel="noopener noreferrer">
-              <FaGithub /> GitHub
-            </a>
-            <a href="/Nicole_Tan_Resume.pdf" target="_blank" rel="noopener noreferrer" className="intro-welcome__link">
-              <FaDownload /> Resume
-            </a>
-          </div>
+            , or skip to the <Link to="/quick">one-page version</Link>. <a href="/Nicole_Tan_Resume.pdf">Resume</a>
+            {' · '}
+            <a href="mailto:nicole22tan22@gmail.com">nicole22tan22@gmail.com</a>
+          </p>
         </div>
       </div>
     </div>

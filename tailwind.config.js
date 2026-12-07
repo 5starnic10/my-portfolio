@@ -8,11 +8,12 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"IBM Plex Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        display: ['"IBM Plex Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        serif: ['Fraunces', 'Georgia', 'serif'],
-        pixel: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
-        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+        // One family everywhere: the visitor's own system font, like a real desktop.
+        sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+        display: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+        serif: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+        pixel: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+        mono: ['ui-monospace', 'Menlo', 'monospace'],
       },
       colors: {
         game: {
@@ -31,7 +32,7 @@ export default {
           panel: '#ffffff',
           plum: '#9e3457',
           rose: '#9e3457',
-          wall: '#d7a6b3',
+          wall: '#d9aaa4',
         },
         primary: {
           light: '#f5f7fa',

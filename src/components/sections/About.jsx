@@ -1,13 +1,10 @@
 import { useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useExplorerSearch } from '../../context/ExplorerSearchContext';
 import SearchEmpty from '../ui/SearchEmpty';
 import { matchesSearch } from '../../utils/explorerSearch';
-import { projects } from '../../data/projectsData';
 import { SKILL_GROUPS } from '../../data/skillsData';
 
 
-const USED_IN_PROJECTS = new Set(projects.flatMap((p) => p.technologies));
 
 const ABOUT_COPY = [
   "I'm Nicole, a computer science student at NC State (B.S. expected May 2027) with minors in Business Administration and Graphic Communications. Most of what I build is full-stack: Java and Spring Boot on the backend, React on the front, and the tests and CI pipelines around them.",
@@ -15,7 +12,6 @@ const ABOUT_COPY = [
 ];
 
 const About = () => {
-  const navigate = useNavigate();
   const { query, hasQuery } = useExplorerSearch();
 
   const groups = useMemo(
@@ -52,31 +48,12 @@ const About = () => {
       )}
       {groups.length > 0 && (
         <section className="about-page__skills" aria-label="Skills">
+          <h3 className="about-page__subheading">What I work with</h3>
           {groups.map((g) => (
-            <div key={g.label} className="about-page__group">
-              <h3 className="about-page__group-label">{g.label}</h3>
-              <div className="flex flex-wrap gap-1.5">
-                {g.items.map((skill) =>
-                  USED_IN_PROJECTS.has(skill) ? (
-                    <button
-                      key={skill}
-                      type="button"
-                      className="skill-badge skill-badge--link"
-                      onClick={() => navigate('/projects')}
-                      title="Used in a project, click to see Projects"
-                    >
-                      {skill}
-                    </button>
-                  ) : (
-                    <span key={skill} className="skill-badge">
-                      {skill}
-                    </span>
-                  ),
-                )}
-              </div>
-            </div>
+            <p key={g.label}>
+              <strong>{g.label}:</strong> {g.items.join(', ')}
+            </p>
           ))}
-          <p className="about-page__hint">Underlined skills are used in a project. Click one to open Projects.</p>
         </section>
       )}
     </div>

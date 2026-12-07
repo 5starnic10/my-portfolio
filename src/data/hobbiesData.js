@@ -15,7 +15,7 @@ export const TRAVEL_PREVIEW = {
   title: 'Travel',
   intro:
     "I've been to 10 countries: Malaysia, Singapore, Japan, Bahamas, France, Italy, UK, Spain, Canada, and Monaco!",
-  hint: 'Click the folders linked to see more about my travels.',
+  hint: 'Photos from the UK and France so far.',
 };
 
 export const UK_TRAVEL_PHOTOS = [
@@ -82,7 +82,6 @@ const countryFolder = ({ id, name, photos = [] }) => ({
   id,
   name,
   type: 'folder',
-  date: '—',
   ...(photos.length === 0
     ? {
         preview: {
@@ -99,31 +98,16 @@ export const hobbies = [
     id: 'art',
     title: 'Art',
     summary: 'Painting and drawing are my favorite ways to unwind and experiment with color.',
-    highlights: [
-      'Watercolor sketches and digital illustration',
-      'Palette inspiration from cozy games and retro UI',
-      'Often feeds into project mood boards and branding',
-    ],
   },
   {
     id: 'legos',
     title: 'Legos',
     summary: 'Building sets is my hands-on break from the keyboard.',
-    highlights: [
-      'Architecture and modular builds',
-      'Sorting bricks by color (very satisfying)',
-      'Display shelf always has a work in progress',
-    ],
   },
   {
     id: 'word-games',
     title: 'Word Games',
     summary: 'Puzzles and word games keep my brain warm between coding sessions.',
-    highlights: [
-      'Crosswords, Connections, and Spelling Bee',
-      'Co-op word games with friends',
-      'Favorite wind-down before bed',
-    ],
   },
 ];
 
@@ -132,19 +116,18 @@ const hobbyFile = (h) => ({
   name: `${h.title}.hobby`,
   type: 'file',
   fileType: 'Hobby file',
-  date: 'Anytime',
   data: h,
 });
 
-const countryFolders = TRAVEL_COUNTRIES.map((country) =>
-  countryFolder({ ...country, photos: COUNTRY_PHOTOS[country.id] ?? [] }),
+// Only countries with photos get a folder; the rest are listed in the Travel note.
+const countryFolders = TRAVEL_COUNTRIES.filter((c) => COUNTRY_PHOTOS[c.id]).map((country) =>
+  countryFolder({ ...country, photos: COUNTRY_PHOTOS[country.id] }),
 );
 
 export const travelFolder = {
   id: 'travel',
   name: 'Travel',
   type: 'folder',
-  date: 'Anytime',
   collapsible: true,
   preview: TRAVEL_PREVIEW,
   children: countryFolders,

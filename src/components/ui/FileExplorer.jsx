@@ -180,7 +180,7 @@ const FileExplorer = ({ rootLabel, tree, renderPreview, onOpenFile, view = 'list
             </span>
           </span>
           <span className="file-explorer__col--type">{item.type === 'folder' ? 'Folder' : item.fileType ?? 'File'}</span>
-          <span className="file-explorer__col--date">{item.date ?? '-'}</span>
+          {item.date && <span className="file-explorer__col--date">{item.date}</span>}
         </button>
       </li>
     );
@@ -212,6 +212,8 @@ const FileExplorer = ({ rootLabel, tree, renderPreview, onOpenFile, view = 'list
       </li>
     );
   };
+
+  const hasDates = listRows.some(({ item }) => item.date);
 
   const previewItem = selected?.preview ? selected.preview : selected?.type === 'file' && selected.data ? selected.data : null;
   const showToolbar = path.length > 0 || hasQuery;
@@ -293,12 +295,12 @@ const FileExplorer = ({ rootLabel, tree, renderPreview, onOpenFile, view = 'list
             <ul className="file-explorer__tiles">{items.map((item) => renderTile(item))}</ul>
           ) : (
             <>
-              <div className="file-explorer__list-header">
+              <div className={`file-explorer__list-header ${hasDates ? '' : 'file-explorer--nodates'}`}>
                 <span className="file-explorer__col--name">Name</span>
                 <span className="file-explorer__col--type">Type</span>
-                <span className="file-explorer__col--date">Date</span>
+                {hasDates && <span className="file-explorer__col--date">Date</span>}
               </div>
-              <ul className="file-explorer__list">
+              <ul className={`file-explorer__list ${hasDates ? '' : 'file-explorer--nodates'}`}>
                 {listRows.map(({ item, depth, parentPath }) => renderListRow(item, depth, parentPath))}
               </ul>
             </>
@@ -307,7 +309,7 @@ const FileExplorer = ({ rootLabel, tree, renderPreview, onOpenFile, view = 'list
 
         <div className="file-explorer__preview">
           <div className="file-explorer__preview-label">
-            <span>Preview</span>
+            <span />
             {selected?.type === 'file' && selected.data && onOpenFile && (
               <button type="button" className="file-explorer__open-btn" onClick={() => onOpenFile(selected)}>
                 <FaExpandAlt aria-hidden /> Open
