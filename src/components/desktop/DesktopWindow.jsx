@@ -7,6 +7,7 @@ const DesktopWindow = ({
   geometry,
   maximized,
   zIndex = 1,
+  active = false,
   onFocus,
   onTitlePointerDown,
   onResizeStart,
@@ -33,7 +34,7 @@ const DesktopWindow = ({
 
   return (
     <div
-      className={`desktop-window ${maximized ? 'desktop-window--maximized' : ''} ${className}`.trim()}
+      className={`desktop-window ${maximized ? 'desktop-window--maximized' : ''} ${active ? 'desktop-window--active' : ''} ${className}`.trim()}
       style={style}
       role="dialog"
       aria-label={title}

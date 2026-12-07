@@ -13,6 +13,7 @@ const OSWindow = ({
   maximized,
   minimized,
   zIndex = 1,
+  active = false,
   onFocus,
 }) => {
   const loadGeometry = useCallback((bounds) => loadIntroGeometry(bounds), []);
@@ -42,6 +43,7 @@ const OSWindow = ({
         geometry={frame.geometry}
         maximized={maximized}
         zIndex={zIndex}
+        active={active}
         onFocus={onFocus}
         className="os-window"
         onTitlePointerDown={frame.startMove}

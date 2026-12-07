@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Press+Start+2P&family=Sora:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -11,15 +11,8 @@
   }
 
   body {
-    @apply font-sans text-game-cream transition-colors duration-300;
-    background-color: #17122b;
-    background-image:
-      radial-gradient(900px circle at 12% 10%, rgba(255, 196, 221, 0.16), transparent 58%),
-      radial-gradient(1000px circle at 88% 14%, rgba(215, 196, 255, 0.18), transparent 60%),
-      radial-gradient(900px circle at 72% 82%, rgba(184, 220, 255, 0.14), transparent 55%),
-      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: auto, auto, auto, 28px 28px, 28px 28px;
+    @apply font-sans text-game-ink antialiased;
+    background-color: #d7a6b3;
   }
 
   h1,
@@ -30,7 +23,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid #c8b8e4;
+    outline: 2px solid #c94f75;
     outline-offset: 2px;
   }
 
@@ -55,7 +48,7 @@
   }
 
   .heading {
-    @apply text-3xl md:text-4xl lg:text-5xl font-bold text-game-rose tracking-tight;
+    @apply text-3xl md:text-4xl lg:text-5xl font-semibold text-game-rose tracking-tight;
   }
 
   .subheading {
@@ -63,15 +56,15 @@
   }
 
   .card {
-    @apply rounded-[1.25rem] p-6 transition-all duration-300 bg-game-panel shadow-game;
+    @apply rounded-md p-6 transition-all duration-300 bg-game-panel shadow-game;
   }
 
   .badge {
-    @apply inline-block px-3 py-1 rounded-full text-xs font-semibold mr-2 mb-2 border-2 border-game-ink/15;
+    @apply inline-block px-3 py-1 rounded-full text-xs font-semibold mr-2 mb-2 border border-game-ink/15;
   }
 
   .icon-link {
-    @apply transition-all duration-200 rounded-2xl border-2 border-game-blue/40 bg-game-night/70 px-3 py-2 text-game-cream;
+    @apply transition-all duration-200 rounded-md border border-game-blue/40 bg-game-night/70 px-3 py-2 text-game-cream;
   }
 
   .icon-link:hover {
@@ -87,13 +80,9 @@
   }
 
   .page-panel {
-    @apply relative overflow-hidden rounded-[1.5rem] border-4 border-game-ink/35 bg-game-panel text-game-ink shadow-game backdrop-blur-sm;
+    @apply relative overflow-hidden rounded-sm border border-game-ink/20 bg-white text-game-ink;
   }
 
-  .page-panel::before {
-    content: '';
-    @apply pointer-events-none absolute inset-2 rounded-[1.1rem] border-2 border-game-ink/10;
-  }
 
   .page-panel > * {
     @apply relative z-[1];
@@ -103,7 +92,7 @@
   .explorer-scroll {
     overflow: auto;
     scrollbar-width: thin;
-    scrollbar-color: rgba(91, 61, 122, 0.45) rgba(23, 18, 43, 0.06);
+    scrollbar-color: rgba(30, 28, 26, 0.35) transparent;
   }
 
   .explorer-scroll::-webkit-scrollbar {
@@ -117,14 +106,14 @@
   }
 
   .explorer-scroll::-webkit-scrollbar-thumb {
-    background: rgba(91, 61, 122, 0.4);
+    background: rgba(30, 28, 26, 0.3);
     border-radius: 8px;
     border: 2px solid transparent;
     background-clip: padding-box;
   }
 
   .explorer-scroll::-webkit-scrollbar-thumb:hover {
-    background: rgba(91, 61, 122, 0.58);
+    background: rgba(30, 28, 26, 0.5);
     background-clip: padding-box;
   }
 
@@ -170,7 +159,7 @@
   }
 
   .explorer-about__hobbies {
-    @apply rounded-2xl border-2 border-dashed border-game-purple/30 bg-game-lilac/15 p-3;
+    @apply rounded-md border border-dashed border-game-purple/30 bg-game-lilac/15 p-3;
   }
 
   .explorer-about__hobbies-label {
@@ -195,34 +184,20 @@
     }
   }
 
-  .win-explorer__folder-content:has(.explorer-folder-page--contact) {
-    @apply items-center justify-center overflow-hidden p-2 sm:p-3;
-  }
-
   .explorer-folder-page--contact {
-    @apply flex h-full min-h-0 w-full max-h-full items-center justify-center;
+    @apply w-full p-5 sm:p-7;
   }
 
   .explorer-contact-card {
-    @apply relative w-full max-w-md max-h-full shrink-0 overflow-hidden rounded-2xl border-[3px] border-game-ink/35 bg-game-panel text-game-ink shadow-game;
-    padding: 0.75rem 1rem 1rem;
-  }
-
-  .explorer-contact-card::before {
-    content: '';
-    @apply pointer-events-none absolute inset-1.5 rounded-[0.85rem] border border-game-ink/10;
-  }
-
-  .explorer-contact-card > * {
-    @apply relative z-[1];
+    @apply relative w-full max-w-lg text-game-ink;
   }
 
   .explorer-contact__header {
-    @apply mb-2 text-center;
+    @apply mb-5;
   }
 
   .explorer-contact__icon-wrap {
-    @apply mb-1 inline-flex rounded-full border-[3px] border-game-ink bg-gradient-to-r from-game-pink via-game-lilac to-game-blue p-2;
+    @apply mb-1 inline-flex rounded-full border border-game-ink bg-game-cream p-2;
   }
 
   .explorer-contact__icon {
@@ -230,31 +205,27 @@
   }
 
   .explorer-contact__title {
-    @apply mb-0.5 font-display text-lg font-bold leading-tight text-game-rose sm:text-xl;
+    @apply mb-2 font-serif text-3xl font-medium text-game-ink;
   }
 
   .explorer-contact__intro {
-    @apply text-xs leading-snug text-game-ink/75 sm:text-sm;
+    @apply text-[0.95rem] leading-relaxed text-game-ink/80;
+  }
+
+  .explorer-contact__intro a {
+    @apply text-game-plum underline underline-offset-4;
   }
 
   .explorer-contact__form {
-    @apply mt-2 space-y-2;
+    @apply space-y-3;
   }
 
   .explorer-contact__form label {
-    @apply mb-0.5 block text-xs font-medium text-game-ink/85;
-  }
-
-  .explorer-contact-card .game-input {
-    @apply rounded-xl border-2 border-game-ink/15 px-2.5 py-1.5 text-sm;
+    @apply mb-1 block font-mono text-[0.72rem] uppercase tracking-wider text-game-ink/60;
   }
 
   .explorer-contact-card textarea.game-input {
-    @apply min-h-[3.25rem] resize-none py-1.5;
-  }
-
-  .explorer-contact-card .game-btn {
-    @apply rounded-xl border-[3px] px-4 py-2 text-sm font-semibold;
+    @apply min-h-[7rem] resize-y;
   }
 
   @media (max-height: 520px) {
@@ -288,23 +259,23 @@
   }
 
   .game-chip {
-    @apply inline-flex items-center gap-2 rounded-full border-2 border-game-ink/15 bg-game-blush/60 px-3 py-1 font-pixel text-[0.55rem] uppercase tracking-[0.12em] text-game-ink;
+    @apply inline-flex items-center gap-2 rounded-full border border-game-ink/15 bg-game-blush/60 px-3 py-1 font-pixel text-[0.55rem] uppercase tracking-[0.12em] text-game-ink;
   }
 
   .game-btn {
-    @apply inline-flex items-center justify-center rounded-2xl border-4 border-game-ink bg-gradient-to-r from-game-pink via-game-lilac to-game-blue px-8 py-4 font-display font-semibold text-game-ink shadow-game transition-all duration-200;
+    @apply inline-flex items-center justify-center rounded-sm border border-game-ink bg-game-ink px-5 py-2.5 font-medium text-white transition-transform duration-100;
   }
 
   .game-btn:hover {
-    @apply -translate-y-0.5 brightness-105;
+    @apply bg-game-plum border-game-plum;
   }
 
   .game-btn:active {
-    @apply translate-y-1 shadow-game-soft;
+    @apply translate-y-px;
   }
 
   .game-card {
-    @apply relative overflow-hidden rounded-[1.25rem] border-4 border-game-ink/30 bg-game-cream text-game-ink shadow-game-soft transition-all duration-300;
+    @apply relative overflow-hidden rounded-md border border-game-ink/30 bg-game-cream text-game-ink shadow-game-soft transition-all duration-300;
   }
 
   .game-card:hover {
@@ -316,11 +287,11 @@
   }
 
   .game-input {
-    @apply w-full rounded-2xl border-4 border-game-ink/15 bg-game-panel px-4 py-3 text-game-ink placeholder:text-game-ink/45 transition-all duration-200;
+    @apply w-full rounded-sm border border-game-ink/40 bg-white px-3 py-2 text-game-ink placeholder:text-game-ink/45;
   }
 
   .game-input:focus {
-    @apply outline-none ring-4 ring-game-lilac/35 border-game-purple;
+    @apply outline-none border-game-ink ring-2 ring-game-pink/30;
   }
 
   .pixel-label {
@@ -332,7 +303,7 @@
   }
 
   .profile-card {
-    @apply rounded-[1.25rem] border-4 border-game-ink/30 bg-game-cream p-4 shadow-game-soft;
+    @apply rounded-md border border-game-ink/30 bg-game-cream p-4 shadow-game-soft;
   }
 
   .stat-bar {
@@ -348,7 +319,7 @@
   }
 
   .stat-bar__icon {
-    @apply inline-flex h-6 w-6 items-center justify-center rounded-lg border-2 border-game-ink/15 bg-game-panel text-[0.7rem] text-game-plum shadow-game-soft;
+    @apply inline-flex h-6 w-6 items-center justify-center rounded-lg border border-game-ink/15 bg-game-panel text-[0.7rem] text-game-plum shadow-game-soft;
   }
 
   .stat-bar__score {
@@ -356,7 +327,7 @@
   }
 
   .stat-bar__score-value {
-    @apply font-bold;
+    @apply font-semibold;
   }
 
   .stat-bar__score-suffix {
@@ -364,7 +335,7 @@
   }
 
   .stat-bar__track {
-    @apply flex h-4 gap-1 rounded-[0.85rem] border-2 border-game-ink/15 bg-game-panel/80 p-1;
+    @apply flex h-4 gap-1 rounded border border-game-ink/15 bg-game-panel/80 p-1;
   }
 
   .stat-bar__segment {
@@ -410,27 +381,27 @@
   }
 
   .skill-badge {
-    @apply inline-flex items-center rounded-full border-2 border-game-ink/15 px-3 py-1 text-xs font-semibold;
+    @apply inline-flex items-center rounded-sm border border-game-ink/20 bg-game-cream px-2 py-0.5 font-mono text-[0.72rem] text-game-ink/85;
   }
 
   .skill-pink {
-    @apply bg-game-blush/75 text-game-ink;
+    @apply bg-game-cream text-game-ink/85;
   }
 
   .skill-purple {
-    @apply bg-game-lilac/75 text-game-ink;
+    @apply bg-game-cream text-game-ink/85;
   }
 
   .skill-blue {
-    @apply bg-game-sky/75 text-game-ink;
+    @apply bg-game-cream text-game-ink/85;
   }
 
   .skill-mix {
-    @apply bg-game-purple/45 text-game-ink;
+    @apply bg-game-cream text-game-ink/85;
   }
 
   .menu-link {
-    @apply rounded-2xl border-2 border-transparent px-3 py-2 text-sm font-medium text-game-ink/75 transition-all hover:border-game-pink/50 hover:bg-game-lilac/30 hover:text-game-plum;
+    @apply rounded-md border border-transparent px-3 py-2 text-sm font-medium text-game-ink/75 transition-all hover:border-game-pink/50 hover:bg-game-lilac/30 hover:text-game-plum;
   }
 
   .menu-link--active {
@@ -444,49 +415,17 @@
 
   .desktop-wallpaper {
     @apply pointer-events-none fixed inset-0 z-0 overflow-hidden;
-    background-color: #141024;
+    background-color: #d7a6b3;
+    background-image: radial-gradient(rgba(30, 28, 26, 0.09) 1px, transparent 1.2px);
+    background-size: 4px 4px;
   }
 
-  .desktop-wallpaper__gradient {
-    @apply absolute inset-0;
-    background:
-      radial-gradient(ellipse 80% 55% at 15% 8%, rgba(255, 196, 221, 0.22), transparent 55%),
-      radial-gradient(ellipse 70% 50% at 92% 12%, rgba(215, 196, 255, 0.24), transparent 52%),
-      radial-gradient(ellipse 65% 45% at 78% 88%, rgba(184, 220, 255, 0.18), transparent 50%),
-      radial-gradient(ellipse 50% 40% at 42% 55%, rgba(217, 255, 232, 0.08), transparent 45%),
-      linear-gradient(165deg, #1a1430 0%, #17122b 42%, #120e22 100%);
-    animation: wallpaper-glow 18s ease-in-out infinite alternate;
-  }
 
-  .desktop-wallpaper__grid {
-    @apply absolute inset-0 opacity-60;
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-    background-size: 32px 32px;
-    mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, black 20%, transparent 75%);
-  }
 
-  .desktop-wallpaper__vignette {
-    @apply absolute inset-0;
-    background: radial-gradient(ellipse at center, transparent 35%, rgba(10, 8, 20, 0.45) 100%);
-  }
 
-  .desktop-wallpaper__arcs {
-    @apply absolute inset-0 w-full h-full opacity-90;
-  }
 
-  .desktop-wallpaper__floats {
-    @apply absolute inset-0;
-  }
 
-  .desktop-wallpaper__sparkle {
-    @apply bg-game-blush/90 shadow-[0_0_14px_rgba(255,216,234,0.5)];
-  }
 
-  .desktop-wallpaper__sticker {
-    @apply text-2xl sm:text-3xl text-game-blush/35 drop-shadow-[0_2px_8px_rgba(255,196,221,0.25)];
-  }
 
   @keyframes wallpaper-glow {
     0% {
@@ -502,7 +441,7 @@
   }
 
   .desktop-workspace--home {
-    @apply relative z-10 flex-1 min-h-0 w-full pb-14;
+    @apply relative z-10 flex-1 min-h-0 w-full pb-11;
   }
 
   .desktop-workspace__stage {
@@ -518,38 +457,35 @@
   }
 
   .desktop-icon {
-    @apply absolute left-0 top-0 z-[1] flex w-[5.5rem] flex-col items-center gap-1.5 rounded-xl border-2 border-transparent bg-transparent p-2 text-center transition-colors cursor-grab active:cursor-grabbing touch-none;
+    @apply absolute left-0 top-0 z-[1] flex w-[5.75rem] flex-col items-center gap-1 rounded-sm border border-transparent bg-transparent p-1.5 text-center cursor-default touch-none;
   }
 
   .desktop-icon:hover {
-    @apply bg-game-blush/15 border-game-pink/25;
+    @apply bg-white/20;
   }
 
   .desktop-icon--selected {
-    @apply bg-game-lilac/35 border-game-pink/50 shadow-[0_0_0_2px_rgba(255,196,221,0.35)];
+    @apply bg-transparent;
   }
 
   .desktop-icon__graphic {
-    @apply flex items-center justify-center rounded-xl p-1 transition-transform;
+    @apply flex items-center justify-center rounded-md p-1 transition-transform;
   }
 
-  .desktop-icon:hover .desktop-icon__graphic,
   .desktop-icon--selected .desktop-icon__graphic {
-    @apply scale-105;
+    filter: brightness(0.82);
   }
 
   .desktop-icon__folder {
-    @apply w-12 h-12 sm:w-14 sm:h-14 text-game-pink drop-shadow-[0_4px_10px_rgba(229,184,204,0.25)];
+    @apply w-12 h-12 sm:w-14 sm:h-14 text-game-ink;
   }
 
   .desktop-icon__label {
-    @apply font-display text-[0.7rem] sm:text-xs font-semibold leading-tight text-game-cream px-1;
-    text-shadow: 0 1px 3px rgba(23, 18, 43, 0.85), 0 0 10px rgba(23, 18, 43, 0.5);
+    @apply text-[0.78rem] font-medium leading-tight text-game-ink px-1 py-px bg-white/0 rounded-sm;
   }
 
   .desktop-icon--selected .desktop-icon__label {
-    @apply text-game-ink;
-    text-shadow: none;
+    @apply bg-game-ink text-white;
   }
 
   .desktop-windows-layer {
@@ -557,19 +493,12 @@
   }
 
   .desktop-window {
-    @apply absolute flex flex-col rounded-xl border-4 border-game-ink/40 bg-game-panel shadow-game overflow-hidden pointer-events-auto;
+    @apply absolute flex flex-col rounded-sm border border-game-ink bg-white shadow-game overflow-hidden pointer-events-auto;
   }
 
-  .desktop-window:not(.desktop-window--maximized)::after {
-    content: '';
-    @apply pointer-events-none absolute right-1 bottom-1 z-10 h-3 w-3;
-    background:
-      linear-gradient(135deg, transparent 50%, rgba(23, 18, 43, 0.35) 50%),
-      linear-gradient(135deg, transparent 65%, rgba(23, 18, 43, 0.2) 65%);
-  }
 
   .desktop-window--maximized {
-    @apply rounded-lg;
+    @apply rounded-none;
   }
 
   .desktop-window__body {
@@ -638,28 +567,25 @@
     }
   }
 
-  .desktop-wallpaper__title {
-    @apply absolute top-4 sm:top-6 left-0 right-0 z-[6] font-display text-xl sm:text-2xl font-bold text-game-cream text-center drop-shadow-[0_2px_8px_rgba(23,18,43,0.55)] pointer-events-none;
-  }
 
   .win-explorer {
-    @apply flex flex-col flex-1 min-h-0 w-full overflow-hidden bg-game-panel/95 text-game-ink font-sans;
+    @apply flex flex-col flex-1 min-h-0 w-full overflow-hidden bg-white text-game-ink font-sans;
   }
 
   .win-explorer__chrome {
-    @apply shrink-0 border-b-4 border-game-ink/20 bg-gradient-to-r from-game-lilac/55 via-game-blush/45 to-game-sky/45;
+    @apply shrink-0 border-b border-game-ink bg-game-cream;
   }
 
   .win-explorer__nav {
-    @apply flex items-center gap-2 px-3 py-2 border-b-2 border-game-ink/10 bg-game-cream/40;
+    @apply flex items-center gap-2 px-2 py-1.5;
   }
 
   .win-explorer__nav-btn {
-    @apply h-8 w-8 flex items-center justify-center rounded-xl border-2 border-game-ink/15 bg-game-panel text-game-plum transition-all hover:bg-game-lilac/40 hover:border-game-pink/40 disabled:opacity-30;
+    @apply h-7 w-7 flex items-center justify-center rounded-sm border border-game-ink/40 bg-white text-game-ink text-xs hover:border-game-ink disabled:opacity-30;
   }
 
   .win-explorer__address {
-    @apply flex-1 flex flex-wrap items-center gap-1 rounded-xl border-2 border-game-ink/15 bg-game-cream/70 px-3 py-1.5 text-sm min-w-0;
+    @apply flex-1 flex flex-wrap items-center gap-1 rounded-sm border border-game-ink/40 bg-white px-2 py-1 font-mono text-[0.78rem] min-w-0;
   }
 
   .win-explorer__address-sep {
@@ -667,11 +593,11 @@
   }
 
   .win-explorer__address-crumb {
-    @apply font-medium text-game-plum hover:text-game-ink hover:underline truncate max-w-[9rem];
+    @apply text-game-ink/70 hover:text-game-ink hover:underline truncate max-w-[9rem];
   }
 
   .win-explorer__address-crumb--current {
-    @apply text-game-ink font-semibold no-underline;
+    @apply text-game-ink font-medium no-underline;
   }
 
   .win-explorer__search {
@@ -679,11 +605,11 @@
   }
 
   .win-explorer__search input {
-    @apply w-full rounded-xl border-2 border-game-ink/15 bg-game-panel/90 py-1.5 pl-3 pr-8 text-sm text-game-ink placeholder:text-game-ink/40;
+    @apply w-full rounded-sm border border-game-ink/40 bg-white py-1 pl-2 pr-7 text-sm text-game-ink placeholder:text-game-ink/45;
   }
 
   .win-explorer__search input:focus {
-    @apply outline-none border-game-pink/50 ring-2 ring-game-lilac/40;
+    @apply outline-none border-game-ink;
   }
 
   .explorer-search-empty {
@@ -691,7 +617,7 @@
   }
 
   .win-explorer__search-icon {
-    @apply absolute right-2.5 top-1/2 -translate-y-1/2 text-game-plum/60 text-xs;
+    @apply absolute right-2 top-1/2 -translate-y-1/2 text-game-ink/50 text-xs;
   }
 
   .win-explorer__body {
@@ -699,15 +625,15 @@
   }
 
   .win-explorer__sidebar {
-    @apply hidden md:block w-44 min-w-[10.5rem] max-w-[13rem] shrink-0 border-r-2 border-game-ink/15 bg-game-lilac/20 p-2 overflow-x-hidden overflow-y-auto explorer-scroll;
+    @apply hidden md:block w-44 shrink-0 border-r border-game-ink/20 bg-game-cream/60 p-2 overflow-y-auto explorer-scroll;
   }
 
   .win-explorer__sidebar-label {
-    @apply font-pixel text-[0.5rem] uppercase tracking-wider text-game-plum px-2 py-1;
+    @apply font-mono text-[0.68rem] uppercase tracking-wider text-game-ink/50 px-2 pt-1 pb-1.5;
   }
 
   .win-explorer__sidebar-link {
-    @apply flex w-full min-w-0 items-start gap-2 rounded-xl px-2 py-2 text-sm font-medium text-game-ink/80 text-left transition-all hover:bg-game-blush/40 hover:text-game-plum;
+    @apply flex w-full min-w-0 items-center gap-2 rounded-sm px-2 py-1.5 text-sm text-game-ink/80 text-left hover:bg-game-ink/5;
   }
 
   .win-explorer__sidebar-text {
@@ -719,28 +645,27 @@
   }
 
   .win-explorer__sidebar-link--active {
-    @apply border-transparent bg-game-blush/50 text-game-ink outline outline-2 -outline-offset-2 outline-game-pink/35 shadow-game-soft;
+    @apply bg-game-ink text-white hover:bg-game-ink;
   }
 
-  .win-explorer__sidebar-link svg,
-  .win-explorer__sidebar-link .win-explorer__folder-icon {
-    @apply h-4 w-4 min-h-4 min-w-4 shrink-0 flex-none text-game-plum;
+  .win-explorer__sidebar-link svg {
+    @apply h-3.5 w-3.5 shrink-0 opacity-70;
   }
 
   .win-explorer__tabs {
-    @apply flex md:hidden shrink-0 gap-1 overflow-x-auto no-scrollbar border-b-2 border-game-ink/10 bg-game-lilac/20 px-2 py-1.5;
+    @apply flex md:hidden shrink-0 gap-1 overflow-x-auto no-scrollbar border-b border-game-ink/20 bg-game-cream px-2 py-1.5;
   }
 
   .win-explorer__tab {
-    @apply shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium text-game-ink/75;
+    @apply shrink-0 rounded-sm px-3 py-1.5 text-sm text-game-ink/75;
   }
 
   .win-explorer__tab--active {
-    @apply bg-game-blush/80 text-game-ink font-semibold;
+    @apply bg-game-ink text-white;
   }
 
   .win-explorer__main {
-    @apply flex flex-1 min-h-0 min-w-0 flex-col overflow-hidden bg-game-cream/35;
+    @apply flex flex-1 min-h-0 min-w-0 flex-col overflow-hidden bg-white;
   }
 
   .win-explorer__folder-content {
@@ -770,13 +695,13 @@
   }
 
   .win-details__header {
-    @apply grid gap-x-2 gap-y-1 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-game-plum/70 border-b-2 border-game-ink/15 bg-game-lilac/25 sticky top-0;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 3.5rem) minmax(0, 7rem) minmax(0, 5rem);
+    @apply grid gap-x-2 px-3 py-1.5 font-mono text-[0.7rem] uppercase tracking-wide text-game-ink/50 border-b border-game-ink/20 bg-white sticky top-0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   }
 
   .win-details__row {
-    @apply grid w-full min-w-0 gap-x-2 gap-y-1 px-3 py-2.5 text-sm text-left border-b border-game-ink/10 transition-colors hover:bg-game-blush/45 items-center;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 3.5rem) minmax(0, 7rem) minmax(0, 5rem);
+    @apply grid w-full min-w-0 gap-x-2 px-3 py-2 text-sm text-left border-b border-game-ink/10 hover:bg-game-blush/60 items-center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   }
 
   .win-details__col--name {
@@ -793,42 +718,21 @@
     @apply min-w-0 truncate text-left;
   }
 
-  @container win-details (max-width: 520px) {
-    .win-details__header,
-    .win-details__row {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 3.5rem) minmax(0, 6.5rem);
-    }
-
-    .win-details__col--type {
-      display: none;
-    }
-  }
-
-  @container win-details (max-width: 380px) {
-    .win-details__header,
-    .win-details__row {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 3.5rem);
-    }
-
-    .win-details__col--date {
-      display: none;
-    }
-  }
 
   .win-details__folder-icon {
-    @apply w-8 h-8 shrink-0 text-game-plum;
+    @apply w-6 h-6 shrink-0 text-game-ink;
   }
 
   .win-details__sync {
-    @apply inline-flex h-5 w-5 items-center justify-center rounded-full border-2 border-game-pink/30 bg-game-blush/60 text-[0.65rem] text-game-rose;
+    @apply inline-flex h-5 w-5 items-center justify-center rounded-full border border-game-pink/30 bg-game-blush/60 text-[0.65rem] text-game-rose;
   }
 
   .file-explorer {
-    @apply flex h-full min-h-0 flex-1 flex-col rounded-xl border-2 border-game-ink/20 bg-game-panel/60 overflow-hidden text-game-ink;
+    @apply flex h-full min-h-0 flex-1 flex-col overflow-hidden text-game-ink;
   }
 
   .file-explorer__toolbar {
-    @apply flex items-center gap-2 px-3 py-2 border-b-2 border-game-ink/15 bg-game-lilac/20 text-sm flex-wrap;
+    @apply flex items-center gap-2 px-3 py-1.5 border-b border-game-ink/20 bg-white text-sm flex-wrap;
   }
 
   .file-explorer__back:disabled {
@@ -837,7 +741,7 @@
 
   .file-explorer__back,
   .file-explorer__desktop-btn {
-    @apply px-2.5 py-1 rounded-xl border-2 border-game-ink/15 bg-game-panel text-xs font-semibold text-game-plum hover:bg-game-blush/40 hover:border-game-pink/40;
+    @apply px-2 py-1 rounded-sm border border-game-ink/40 bg-white text-xs text-game-ink hover:border-game-ink;
   }
 
   .file-explorer__breadcrumb {
@@ -876,7 +780,7 @@
   }
 
   .file-explorer__sidebar {
-    @apply min-w-0 max-w-full overflow-x-hidden overflow-y-auto explorer-scroll border-b-2 border-game-ink/15 p-2 bg-game-blush/20 shrink-0 lg:border-b-0 lg:border-r-2;
+    @apply min-w-0 max-w-full overflow-x-hidden overflow-y-auto explorer-scroll border-b border-game-ink/15 p-2 bg-game-blush/20 shrink-0 lg:border-b-0 lg:border-r;
   }
 
   .file-explorer__sidebar-title {
@@ -884,7 +788,7 @@
   }
 
   .file-explorer__tree-item {
-    @apply flex w-full min-w-0 max-w-full items-center gap-1.5 text-sm font-medium px-2 py-1.5 rounded-xl border-2 border-transparent hover:bg-game-lilac/30 text-left text-game-ink/80 overflow-visible;
+    @apply flex w-full min-w-0 max-w-full items-center gap-1.5 text-sm font-medium px-2 py-1.5 rounded-md border border-transparent hover:bg-game-lilac/30 text-left text-game-ink/80 overflow-visible;
   }
 
   .file-explorer__tree-label {
@@ -894,7 +798,7 @@
   .file-explorer__tree-item svg,
   .file-explorer__folder-icon,
   .file-explorer__tree-file-icon {
-    @apply h-4 w-4 min-h-4 min-w-4 shrink-0 flex-none text-game-plum;
+    @apply h-4 w-4 min-h-4 min-w-4 shrink-0 flex-none text-game-ink;
   }
 
   .file-explorer__tree-file-icon {
@@ -922,7 +826,7 @@
   }
 
   .file-explorer__main {
-    @apply flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-game-cream/25 lg:min-w-0;
+    @apply flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-white;
     container-type: inline-size;
     container-name: file-list;
   }
@@ -934,7 +838,7 @@
   }
 
   .file-explorer__list-header {
-    @apply py-2 text-xs font-semibold uppercase tracking-wide text-game-plum/70 border-b-2 border-game-ink/15 bg-game-lilac/20;
+    @apply py-1.5 font-mono text-[0.7rem] uppercase tracking-wide border-b border-game-ink/20 bg-white;
   }
 
   .file-explorer__list {
@@ -942,7 +846,7 @@
   }
 
   .file-explorer__row {
-    @apply py-2 text-sm text-left border-b border-game-ink/10 hover:bg-game-blush/40 transition-colors;
+    @apply py-1.5 text-sm text-left border-b border-game-ink/10 hover:bg-game-blush/50;
   }
 
   .file-explorer__col--name {
@@ -951,13 +855,13 @@
 
   .file-explorer__col--type,
   .file-explorer__col--date {
-    @apply min-w-0 truncate justify-self-start self-center text-left text-sm leading-tight text-game-ink/75;
+    @apply min-w-0 truncate justify-self-start self-center text-left font-mono text-[0.75rem] leading-tight text-game-ink/60;
   }
 
   .file-explorer__list-header .file-explorer__col--type,
   .file-explorer__list-header .file-explorer__col--date,
   .file-explorer__list-header .file-explorer__col--name {
-    @apply text-game-plum/70;
+    @apply text-game-ink/50 text-[0.7rem];
   }
 
   .file-explorer__list-header .file-explorer__col--type,
@@ -976,16 +880,22 @@
     }
   }
 
-  .file-explorer__row--selected {
-    @apply bg-game-lilac/40 outline outline-2 -outline-offset-2 outline-game-pink/35;
+  .file-explorer__row.file-explorer__row--selected {
+    @apply bg-game-ink text-white hover:bg-game-ink;
+  }
+
+  .file-explorer__row--selected .file-explorer__col--date,
+  .file-explorer__row--selected .file-explorer__col--type,
+  .file-explorer__row--selected svg {
+    @apply text-white/80;
   }
 
   .file-explorer__row-name {
     @apply flex min-w-0 items-center gap-2 font-medium;
   }
 
-  .file-explorer__row--nested {
-    @apply bg-game-cream/20;
+  .file-explorer__row--nested:not(.file-explorer__row--selected) {
+    @apply bg-transparent;
   }
 
   .file-explorer__row--nested .file-explorer__row-name {
@@ -1014,36 +924,48 @@
   }
 
   .file-explorer__preview {
-    @apply border-t-2 lg:border-t-0 lg:border-l-2 border-game-ink/15 flex flex-col min-h-0 min-w-0 bg-game-lilac/20 lg:min-h-full;
+    @apply border-t lg:border-t-0 lg:border-l border-game-ink/20 flex flex-col min-h-0 min-w-0 bg-game-cream/50 lg:min-h-full;
   }
 
   .file-explorer__preview-label {
-    @apply shrink-0 flex items-center justify-between gap-2 font-pixel text-[0.5rem] uppercase tracking-wider text-game-plum px-3 py-1.5 min-h-[2.25rem] border-b-2 border-game-ink/15 bg-game-lilac/20;
+    @apply shrink-0 flex items-center justify-between gap-2 font-mono text-[0.7rem] uppercase tracking-wider text-game-ink/50 px-3 py-1 min-h-[2.25rem] border-b border-game-ink/20;
   }
 
   .file-explorer__open-btn {
-    @apply inline-flex items-center gap-1.5 rounded-lg border-2 border-game-ink/20 bg-game-panel px-2.5 py-1 font-sans text-xs font-semibold normal-case tracking-normal text-game-ink hover:border-game-plum/50 hover:bg-game-blush/50;
+    @apply inline-flex items-center gap-1.5 rounded-sm border border-game-ink bg-white px-2.5 py-1 font-sans text-xs font-medium normal-case tracking-normal text-game-ink hover:bg-game-ink hover:text-white;
   }
 
   .file-explorer__file-icon {
-    @apply h-4 w-4 shrink-0 text-game-plum/70;
+    @apply h-3.5 w-3.5 shrink-0 text-game-ink/50;
   }
 
   .file-explorer__tiles {
-    @apply grid gap-3 p-3 list-none m-0 overflow-y-auto explorer-scroll;
-    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    @apply grid gap-4 p-4 list-none m-0 overflow-y-auto explorer-scroll content-start;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
   }
 
   .file-tile {
-    @apply flex w-full flex-col overflow-hidden rounded-xl border-2 border-game-ink/15 bg-game-panel text-left transition-all duration-150 hover:-translate-y-0.5 hover:border-game-plum/40 hover:shadow-game-soft;
+    @apply flex w-full flex-col overflow-hidden rounded-sm border border-game-ink/25 bg-white text-left hover:border-game-ink;
   }
 
   .file-tile--selected {
-    @apply border-game-plum/60 bg-game-lilac/40 shadow-[0_0_0_3px_rgba(200,184,228,0.6)];
+    @apply border-game-ink shadow-game-soft;
   }
 
   .file-tile__thumb {
-    @apply block aspect-video w-full object-cover border-b-2 border-game-ink/10;
+    @apply block aspect-video w-full object-cover border-b border-game-ink/15 bg-game-cream;
+  }
+
+  .file-tile__cover {
+    @apply flex aspect-video w-full flex-col justify-end gap-1 border-b border-game-ink/15 bg-game-cream p-4;
+  }
+
+  .file-tile__cover-title {
+    @apply font-serif text-xl leading-tight text-game-ink;
+  }
+
+  .file-tile__cover-stack {
+    @apply font-mono text-[0.72rem] leading-relaxed text-game-ink/60;
   }
 
   .file-tile__meta {
@@ -1051,11 +973,11 @@
   }
 
   .file-tile__title {
-    @apply font-display font-semibold text-game-ink truncate;
+    @apply text-sm font-medium text-game-ink truncate;
   }
 
   .file-tile__date {
-    @apply shrink-0 text-xs text-game-ink/60;
+    @apply shrink-0 font-mono text-[0.7rem] text-game-ink/55;
   }
 
   .file-explorer__preview-content {
@@ -1071,7 +993,7 @@
   }
 
   .explorer-preview-card__image {
-    @apply w-full rounded-lg border-2 border-game-ink/10 bg-white mb-3 aspect-video object-contain;
+    @apply w-full rounded-sm border border-game-ink/15 bg-white mb-4 aspect-video object-contain;
   }
 
   .explorer-preview-card--photo .explorer-preview-card__image {
@@ -1079,11 +1001,55 @@
   }
 
   .explorer-preview-card__title {
-    @apply text-xl font-bold text-game-ink mb-2;
+    @apply font-serif text-2xl font-medium leading-tight text-game-ink mb-1;
   }
 
   .explorer-preview-card__text {
     @apply text-sm leading-relaxed text-game-ink/80 mb-3;
+  }
+
+  .about-page {
+    @apply grid gap-8 p-5 sm:p-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] max-w-5xl;
+  }
+
+  .about-page__heading {
+    @apply font-serif text-3xl font-medium text-game-ink mb-3;
+  }
+
+  .about-page__bio p {
+    @apply mb-3 text-[0.95rem] leading-relaxed text-game-ink/85;
+  }
+
+  .about-page__resume {
+    @apply text-sm font-medium text-game-plum underline underline-offset-4;
+  }
+
+  .about-page__skills {
+    @apply space-y-4 lg:pt-2;
+  }
+
+  .about-page__group-label {
+    @apply mb-1.5 font-mono text-[0.7rem] uppercase tracking-wider text-game-ink/50;
+  }
+
+  .about-page__hint {
+    @apply font-mono text-[0.7rem] text-game-ink/50;
+  }
+
+  .skill-badge--link {
+    @apply underline decoration-game-pink/60 underline-offset-2 hover:bg-game-ink hover:text-white;
+  }
+
+  .project-preview__context {
+    @apply mb-3 font-mono text-[0.72rem] text-game-ink/60;
+  }
+
+  .project-preview__bullets {
+    @apply mb-4 list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-game-ink/80 marker:text-game-ink/40;
+  }
+
+  .project-preview__link {
+    @apply inline-flex items-center gap-1.5 rounded-sm border border-game-ink bg-white px-3 py-1.5 text-sm font-medium text-game-ink hover:bg-game-ink hover:text-white;
   }
 
   .file-detail-window__body {
@@ -1111,27 +1077,35 @@
   }
 
   .os-window__titlebar {
-    @apply flex justify-between items-center px-4 py-2 border-b-4 border-game-ink/25 bg-gradient-to-r from-game-lilac/50 via-game-blush/40 to-game-sky/40 cursor-grab active:cursor-grabbing touch-none;
+    @apply relative flex justify-between items-center gap-3 px-2 h-9 shrink-0 border-b border-game-ink bg-white cursor-default touch-none select-none;
+  }
+
+  /* Pinstripes on the active window only, like an old Mac. */
+  .desktop-window--active .os-window__titlebar {
+    background-image: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(30, 28, 26, 0.55) 2px 3px);
+    background-size: 100% 15px;
+    background-position: 0 11px;
+    background-repeat: repeat-x;
   }
 
   .os-window__title-group {
-    @apply flex items-center gap-2;
+    @apply flex min-w-0 items-center gap-2 bg-white px-2;
   }
 
   .os-window__title {
-    @apply font-display font-semibold text-game-ink;
+    @apply truncate font-mono text-[0.8rem] font-medium text-game-ink;
   }
 
   .os-window__controls {
-    @apply flex gap-1;
+    @apply flex gap-1.5 bg-white px-1.5;
   }
 
   .os-window__control {
-    @apply h-8 w-8 rounded-lg border-2 border-game-ink/30 bg-game-panel font-bold text-sm text-game-ink hover:bg-game-lilac/30;
+    @apply flex h-5 w-5 items-center justify-center rounded-none border border-game-ink bg-white text-[0.7rem] leading-none text-game-ink hover:bg-game-ink hover:text-white;
   }
 
   .os-window__control--close:hover {
-    @apply bg-game-pink/50;
+    @apply bg-game-pink border-game-ink text-white;
   }
 
   .os-window__body {
@@ -1151,7 +1125,7 @@
   }
 
   .intro-welcome__polaroid {
-    @apply shrink-0 self-center md:self-start w-fit max-w-full rotate-[-2deg] bg-game-cream border-4 border-game-ink/25 p-3 pb-4 shadow-md m-0;
+    @apply shrink-0 self-center md:self-start w-fit max-w-full rotate-[-1.5deg] bg-white border border-game-ink p-2.5 pb-3 shadow-game m-0;
   }
 
   .intro-welcome__photo {
@@ -1159,33 +1133,33 @@
   }
 
   .intro-welcome__caption {
-    @apply text-center mt-2 px-1 font-display text-sm text-game-ink/70;
+    @apply text-center mt-2 px-1 font-mono text-xs text-game-ink/70;
   }
 
   .intro-welcome__headline-wrap {
-    @apply mb-4 rounded-2xl border-4 border-game-pink/45 bg-gradient-to-r from-game-blush/70 via-game-lilac/55 to-game-sky/50 px-5 py-4 shadow-game-soft;
+    @apply mb-4 rounded-md border border-game-pink/45 bg-game-cream px-5 py-4 shadow-game-soft;
   }
 
   .intro-welcome__headline {
-    @apply font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold leading-tight text-game-ink text-center sm:text-left;
+    @apply font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-tight text-game-ink text-center sm:text-left;
     text-shadow: 0 2px 0 rgba(255, 255, 255, 0.35);
   }
 
   .intro-welcome__eyebrow {
-    @apply mb-2 inline-flex items-center rounded-full border-2 border-game-pink/50 bg-game-blush/60 px-3 py-1 font-display text-sm font-semibold text-game-rose;
+    @apply mb-3 font-mono text-xs text-game-ink/55;
   }
 
   .intro-welcome__title {
-    @apply font-display text-4xl sm:text-5xl font-bold leading-none text-game-ink mb-2;
-    letter-spacing: -0.01em;
+    @apply font-serif text-4xl sm:text-5xl font-medium leading-none text-game-ink mb-2;
+    letter-spacing: -0.015em;
   }
 
   .intro-welcome__subtitle {
-    @apply text-game-plum font-semibold text-lg mb-3;
+    @apply text-game-ink/70 text-base mb-4;
   }
 
   .intro-welcome__body {
-    @apply space-y-3 text-game-ink/80 leading-relaxed max-w-prose;
+    @apply space-y-3 text-[0.95rem] text-game-ink/85 leading-relaxed max-w-[34rem];
   }
 
   .intro-welcome__cta {
@@ -1194,31 +1168,31 @@
 
   .intro-welcome__primary,
   .intro-welcome__secondary {
-    @apply inline-flex items-center gap-2 rounded-xl border-[3px] px-4 py-2.5 font-display font-semibold transition-all duration-150;
+    @apply inline-flex items-center gap-2 rounded-sm border border-game-ink px-4 py-2 text-sm font-medium;
   }
 
   .intro-welcome__primary {
-    @apply border-game-ink bg-gradient-to-r from-game-pink via-game-lilac to-game-blue text-game-ink shadow-game-soft hover:-translate-y-0.5;
+    @apply bg-game-ink text-white shadow-game-soft hover:bg-game-plum hover:border-game-plum;
   }
 
   .intro-welcome__primary:active {
-    @apply translate-y-0.5 shadow-none;
+    @apply translate-x-px translate-y-px shadow-none;
   }
 
   .intro-welcome__secondary {
-    @apply border-game-ink/25 bg-game-panel text-game-ink hover:border-game-plum/50 hover:bg-game-lilac/30;
+    @apply bg-white text-game-ink hover:bg-game-cream;
   }
 
   .intro-welcome__links {
-    @apply flex flex-wrap gap-2 pt-3;
+    @apply flex flex-wrap gap-x-5 gap-y-1 pt-4;
   }
 
   .intro-welcome__link {
-    @apply inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-medium text-game-plum underline-offset-4 hover:bg-game-lilac/30 hover:underline;
+    @apply inline-flex items-center gap-1.5 py-1 text-sm text-game-ink/75 underline decoration-game-ink/25 underline-offset-4 hover:text-game-plum hover:decoration-game-plum;
   }
 
   .taskbar {
-    @apply fixed bottom-0 left-0 right-0 z-50 h-14 flex items-center justify-between border-t-4 border-game-ink bg-game-night/90 backdrop-blur-md px-2 sm:px-4;
+    @apply fixed bottom-0 left-0 right-0 z-50 h-11 flex items-center justify-between border-t border-game-ink bg-game-cream px-2 sm:px-3;
   }
 
   .taskbar__start {
@@ -1226,11 +1200,11 @@
   }
 
   .taskbar__brand {
-    @apply flex items-center gap-2 rounded-xl border-2 border-game-pink/30 bg-game-purple/20 px-2 py-1.5 text-game-cream hover:border-game-pink/50;
+    @apply flex items-center gap-2 rounded-sm px-2 py-1 text-sm font-semibold text-game-ink hover:bg-game-ink/5;
   }
 
   .taskbar__logo {
-    @apply h-7 w-7 flex items-center justify-center rounded-lg border-2 border-game-pink/40 bg-game-purple/25 font-pixel text-[0.45rem] text-game-cream;
+    @apply h-6 w-6 flex items-center justify-center rounded-sm bg-game-ink font-mono text-[0.62rem] text-white;
   }
 
   .taskbar__nav {
@@ -1238,7 +1212,7 @@
   }
 
   .taskbar__tab {
-    @apply shrink-0 rounded-lg px-2 sm:px-3 py-1.5 text-xs sm:text-sm text-game-cream/75 hover:bg-game-purple/15 hover:text-game-blush border-2 border-transparent;
+    @apply shrink-0 inline-flex items-center gap-1.5 rounded-sm border border-transparent px-2.5 py-1 text-[0.82rem] text-game-ink/70 hover:bg-game-ink/5 hover:text-game-ink;
   }
 
   .taskbar__tab--topic {
@@ -1246,7 +1220,7 @@
   }
 
   .taskbar__tab--active {
-    @apply border-game-pink/45 bg-game-blush/85 text-game-ink;
+    @apply border-game-ink bg-white text-game-ink shadow-game-soft;
   }
 
   .taskbar__tray {
@@ -1254,11 +1228,11 @@
   }
 
   .taskbar__tray-icon {
-    @apply p-1.5 text-game-cream/70 hover:text-game-blush;
+    @apply p-1.5 text-game-ink/60 hover:text-game-ink;
   }
 
   .taskbar__clock {
-    @apply hidden sm:inline font-pixel text-[0.5rem] text-game-cream/70;
+    @apply hidden sm:inline font-mono text-xs text-game-ink/70 pl-1;
   }
 }
 

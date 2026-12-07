@@ -8,11 +8,11 @@ import DesktopWallpaper from './DesktopWallpaper';
 import Taskbar from './Taskbar';
 
 const Layout = () => {
-  const { isDesktop, isImmersive } = useDesktop();
+  const { isImmersive } = useDesktop();
   const stageRef = useRef(null);
 
   useEffect(() => {
-    document.documentElement.classList.add('dark');
+    document.documentElement.classList.remove('dark');
   }, []);
 
   return (
@@ -22,7 +22,6 @@ const Layout = () => {
       <DesktopWallpaper />
 
       <div className="desktop-workspace desktop-workspace--home">
-        {isDesktop && !isImmersive && <p className="desktop-wallpaper__title">Nicole&apos;s Desktop ✿</p>}
         <div ref={stageRef} className="desktop-workspace__stage">
           <DesktopSurface boundsRef={stageRef} />
           <div className="desktop-windows-layer">

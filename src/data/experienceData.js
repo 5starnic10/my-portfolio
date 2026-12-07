@@ -45,16 +45,29 @@ export const wicsLeadership = {
 export const professional = [
   {
     id: 'wells-fargo',
-    title: 'Incoming SWE Intern',
+    title: 'Software Engineering Intern',
     org: 'Wells Fargo',
     location: 'Charlotte, NC',
-    date: 'Summer 2026',
-    tag: 'Next up',
+    date: 'Jun 2026 - Aug 2026',
+    tag: 'Internship',
     bullets: [
-      'Selected for the Summer 2026 SWE program to support digital transformation and banking infrastructure.',
-      'Will utilize Java, Spring Boot, or Python to develop scalable solutions within an Agile SDLC environment.',
+      'Built full-stack compliance tooling in Java, Spring Boot, SQL, and Angular, developing REST APIs that process 50,000+ requests per day in production.',
+      "Eliminated 15+ hours of manual QA per sprint by designing automated regression suites and running them automatically in the team's CI/CD pipeline instead of testing by hand.",
+      'Unblocked a stalled frontend-backend API integration by turning ambiguous feature requests into concrete technical specifications that both teams agreed on, getting the feature back on schedule.',
     ],
-    skills: ['Java', 'Spring Boot', 'Python', 'Agile'],
+    skills: ['Java', 'Spring Boot', 'SQL', 'Angular', 'CI/CD'],
+  },
+  {
+    id: 'pwc-extern',
+    title: 'AI Consulting Extern (Part-Time)',
+    org: 'PwC via Extern',
+    location: 'Remote',
+    date: 'Jul 2026 - Aug 2026',
+    tag: 'Externship',
+    bullets: [
+      "Wrote PRDs, user stories, and acceptance criteria for a nonprofit client from market research; 5 of my recommendations were adopted into the client's web development roadmap.",
+    ],
+    skills: ['Product Requirements', 'User Stories', 'Market Research'],
   },
   {
     id: 'cs-instructor',
@@ -72,17 +85,16 @@ export const professional = [
   },
   {
     id: 'research',
-    title: 'Undergraduate Research Assistant',
+    title: 'Software Testing Intern',
     org: 'NC State University',
     location: 'Raleigh, NC',
-    date: 'May 2025 - Present',
+    date: 'Jun 2025 - Aug 2025',
     tag: 'Research',
     bullets: [
-      'Developed and tested 20+ Bash mutator scripts using sed, grep, and awk to automate C code transformations for compiler fuzzing.',
-      'Applied regular expressions to restructure code patterns, improving test coverage and uncovering edge-case compiler bugs.',
-      'Gained experience in low-level code analysis, compiler internals, and automated testing workflows to identify edge-case failures.',
+      'Uncovered 30+ critical memory defects in the Clang/LLVM compiler by building automated CI workflows that run fuzzing campaigns and analyze low-level execution traces for crashes.',
+      'Increased compiler-fuzzing throughput by 30% by writing 20+ Bash scripts (sed, grep, awk) that automate C syntax transformations previously done by hand.',
     ],
-    skills: ['Bash', 'C', 'Compiler Analysis'],
+    skills: ['Bash', 'C', 'Fuzzing', 'CI'],
   },
   {
     id: 'agromeck',

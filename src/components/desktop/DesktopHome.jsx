@@ -5,12 +5,12 @@ import SearchEmpty from '../ui/SearchEmpty';
 import { matchesSearch } from '../../utils/explorerSearch';
 
 const WELCOME_TEXT = [
-  'Welcome to My Portfolio',
   'Nicole Tan',
-  'Software Engineer',
-  'UI/UX Designer',
-  'digital experiences',
-  'file explorer',
+  'NC State',
+  'Software engineer',
+  'designer',
+  'Wells Fargo',
+  'Women in Computer Science',
   'Email',
   'LinkedIn',
   'Resume',
@@ -33,15 +33,20 @@ const DesktopHome = () => {
       <div className="intro-welcome__layout">
         <figure className="intro-welcome__polaroid">
           <img src="/Headshot.jpg" alt="Nicole Tan" className="intro-welcome__photo" width="192" height="192" />
-          <figcaption className="intro-welcome__caption">hi, i'm nicole ✿</figcaption>
+          <figcaption className="intro-welcome__caption">hi, i&apos;m nicole</figcaption>
         </figure>
         <div className="intro-welcome__note">
-          <p className="intro-welcome__eyebrow">Welcome to my portfolio ✿</p>
+          <p className="intro-welcome__eyebrow">NC State Computer Science · Class of 2027</p>
           <h1 className="intro-welcome__title">Nicole Tan</h1>
-          <p className="intro-welcome__subtitle">Software Engineer · UI/UX Designer</p>
+          <p className="intro-welcome__subtitle">Software engineer, part-time designer</p>
           <div className="intro-welcome__body">
             <p>
-              I build playful, polished digital experiences where code and design meet, with thoughtful details and a soft, colorful touch.
+              This past summer I interned at Wells Fargo, building compliance tooling in Java, Spring Boot and Angular. The
+              summer before, I was fuzzing the Clang/LLVM compiler for memory bugs.
+            </p>
+            <p>
+              I also run Women in Computer Science at NC State and TA intro Java. Most of my hackathon projects
+              started as Figma prototypes, so the Projects folder has those too.
             </p>
           </div>
           <div className="intro-welcome__cta">

@@ -196,7 +196,14 @@ const FileExplorer = ({ rootLabel, tree, renderPreview, onOpenFile, view = 'list
           onClick={() => selectItem(item, rowPath)}
           onDoubleClick={() => activateItem(item, rowPath)}
         >
-          {d.image && <img src={d.image} alt="" className="file-tile__thumb" loading="lazy" />}
+          {d.image ? (
+            <img src={d.image} alt="" className="file-tile__thumb" loading="lazy" />
+          ) : (
+            <span className="file-tile__cover" aria-hidden>
+              <span className="file-tile__cover-title">{d.context?.split(' · ')[0]}</span>
+              <span className="file-tile__cover-stack">{d.technologies?.join(' · ')}</span>
+            </span>
+          )}
           <span className="file-tile__meta">
             <span className="file-tile__title">{d.title ?? item.name}</span>
             {item.date && <span className="file-tile__date">{item.date}</span>}

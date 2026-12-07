@@ -10,16 +10,14 @@ const DesktopFolderList = () => {
   const { query, hasQuery } = useExplorerSearch();
 
   const topics = hasQuery
-    ? DESKTOP_TOPICS.filter((topic) => itemMatchesSearch({ name: topic.label, fileType: 'File folder', date: topic.dateModified }, query))
+    ? DESKTOP_TOPICS.filter((topic) => itemMatchesSearch({ name: topic.label, fileType: topic.summary }, query))
     : DESKTOP_TOPICS;
 
   return (
     <div className="win-details">
       <div className="win-details__header">
         <span className="win-details__col win-details__col--name">Name</span>
-        <span className="win-details__col win-details__col--status">Status</span>
-        <span className="win-details__col win-details__col--date">Date modified</span>
-        <span className="win-details__col win-details__col--type">Type</span>
+        <span className="win-details__col win-details__col--date">Contents</span>
       </div>
       {topics.length === 0 ? (
         <SearchEmpty query={query} label="folders" />
@@ -37,13 +35,7 @@ const DesktopFolderList = () => {
                   <FolderIcon className="win-details__folder-icon" />
                   <span>{topic.label}</span>
                 </span>
-                <span className="win-details__col win-details__col--status">
-                  <span className="win-details__sync" title="Ready">
-                    ♥
-                  </span>
-                </span>
-                <span className="win-details__col win-details__col--date">{topic.dateModified}</span>
-                <span className="win-details__col win-details__col--type">File folder</span>
+                <span className="win-details__col win-details__col--date">{topic.summary}</span>
               </button>
             </li>
           ))}

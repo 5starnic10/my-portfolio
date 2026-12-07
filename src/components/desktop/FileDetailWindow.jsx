@@ -16,7 +16,7 @@ import DesktopWindow from './DesktopWindow';
 import { useWindowFrame } from '../../hooks/useWindowFrame';
 
 const FileDetailWindow = ({ boundsRef }) => {
-  const { fileWindow, fileWindowActions, zIndexFor, focusWindow } = useDesktop();
+  const { fileWindow, fileWindowActions, zIndexFor, focusedWindow, focusWindow } = useDesktop();
   const bodyRef = useRef(null);
   const hasAutoSizedRef = useRef(false);
 
@@ -77,6 +77,7 @@ const FileDetailWindow = ({ boundsRef }) => {
         geometry={frame.geometry}
         maximized={fileWindow.maximized}
         zIndex={zIndex}
+        active={focusedWindow === 'file'}
         onFocus={() => focusWindow('file')}
         className="file-detail-window"
         onTitlePointerDown={frame.startMove}

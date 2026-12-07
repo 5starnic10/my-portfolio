@@ -33,7 +33,7 @@ export const geometryForFilePayload = (bounds, payload) => {
 
   if (payload.kind === 'project') {
     const p = payload.data;
-    contentW = 480;
+    contentW = 540;
     contentH = 48;
     if (p.image) contentH += 200;
     contentH += 40;
@@ -71,7 +71,7 @@ export const geometryForFilePayload = (bounds, payload) => {
     if (bullets.length <= 2 && !d.summary) contentW = 360;
   }
 
-  const width = clamp(contentW + BODY_PADDING, FILE_MIN_WIDTH, Math.min(maxW, 480));
+  const width = clamp(contentW + BODY_PADDING, FILE_MIN_WIDTH, Math.min(maxW, 580));
   const height = clamp(
     contentH + WINDOW_CHROME + BODY_PADDING,
     FILE_MIN_HEIGHT,
@@ -89,7 +89,7 @@ export const geometryFromMeasuredContent = (bounds, contentWidth, contentHeight)
   const width = clamp(
     Math.ceil(contentWidth) + BODY_PADDING,
     FILE_MIN_WIDTH,
-    Math.min(maxW, 500),
+    Math.min(maxW, 580),
   );
   const height = clamp(
     Math.ceil(contentHeight) + WINDOW_CHROME + BODY_PADDING,

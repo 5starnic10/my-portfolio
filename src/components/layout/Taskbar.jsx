@@ -39,7 +39,7 @@ const Taskbar = () => {
       <div className="taskbar__start">
         <button type="button" className="taskbar__brand" onClick={showIntro}>
           <span className="taskbar__logo">NT</span>
-          <span className="hidden sm:inline font-display font-semibold text-game-cream">Nicole Tan</span>
+          <span className="hidden sm:inline">Nicole Tan</span>
         </button>
         <nav className="taskbar__nav">
           <button

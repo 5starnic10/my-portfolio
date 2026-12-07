@@ -8,25 +8,30 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Sora', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
-        display: ['Fredoka', 'Sora', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        pixel: ['"Press Start 2P"', 'Fredoka', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['"IBM Plex Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"IBM Plex Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        serif: ['Fraunces', 'Georgia', 'serif'],
+        pixel: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
         game: {
-          cream: '#e9e7eb',
-          blush: '#ead6e6',
-          pink: '#e5b8cc',
-          lilac: '#ddd0f0',
-          purple: '#c8b8e4',
-          sky: '#ccdced',
-          blue: '#b3d0ea',
-          mint: '#d9ffe8',
-          ink: '#2a2240',
-          plum: '#6a4c93',
-          rose: '#a8517a',
-          night: '#17122b',
-          panel: '#f1eff3',
+          // Paper + ink with a single rose accent. Old token names kept so
+          // existing class names keep working.
+          cream: '#f4f0ea',
+          blush: '#f6dfe5',
+          pink: '#c94f75',
+          lilac: '#ebe6df',
+          purple: '#6f6a64',
+          sky: '#ebe6df',
+          blue: '#6f6a64',
+          mint: '#ebe6df',
+          ink: '#1e1c1a',
+          night: '#1e1c1a',
+          panel: '#ffffff',
+          plum: '#9e3457',
+          rose: '#9e3457',
+          wall: '#d7a6b3',
         },
         primary: {
           light: '#f5f7fa',
@@ -46,9 +51,9 @@ export default {
         },
       },
       boxShadow: {
-        game: '0 8px 0 rgba(42, 34, 64, 0.38), 0 14px 30px rgba(42, 34, 64, 0.12)',
-        'game-soft': '0 5px 0 rgba(42, 34, 64, 0.24), 0 10px 22px rgba(42, 34, 64, 0.1)',
-        sticker: '0 8px 0 rgba(200, 184, 228, 0.35), 0 0 0 3px rgba(255, 255, 255, 0.12)',
+        game: '3px 3px 0 #1e1c1a',
+        'game-soft': '2px 2px 0 rgba(30, 28, 26, 0.85)',
+        sticker: '2px 2px 0 #1e1c1a',
       },
       keyframes: {
         floaty: {

@@ -1,5 +1,3 @@
-import FolderIcon from '../ui/FolderIcon';
-
 const WindowChrome = ({ title, onTitlePointerDown, onMinimize, onMaximize, onClose, maximized }) => (
   <>
     <div
@@ -13,7 +11,6 @@ const WindowChrome = ({ title, onTitlePointerDown, onMinimize, onMaximize, onClo
       onDoubleClick={onMaximize}
     >
       <div className="os-window__title-group">
-        <FolderIcon className="w-7 h-7" />
         <span className="os-window__title">{title}</span>
       </div>
       <div className="os-window__controls">
